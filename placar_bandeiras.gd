@@ -25,6 +25,7 @@ func _atualizar_placar(pontuacao_vermelha: int, pontuacao_azul: int) -> void:
 	placar.text = "[center][font_size=26][b][color=#ff5555]VERMELHO: %d[/color]    [color=#6699ff]AZUL: %d[/color][/b][/font_size][/center]" % [pontuacao_vermelha, pontuacao_azul]
 
 func _mostrar_vitoria(equipe_vencedora: String) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	mensagem_vitoria.text = "VITÓRIA DA EQUIPE %s" % equipe_vencedora
 	tela_vitoria.visible = true
 	botao_reiniciar.grab_focus()

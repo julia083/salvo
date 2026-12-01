@@ -5,11 +5,28 @@ extends CharacterBody3D
 @export var gravidade: float = 9.8
 @export var distancia_pegar_bandeira: float = 0.9
 @export var altura_bandeira_carregada: float = 0.7
+@export var sensibilidade_mouse: float = 0.003
+@export_range(-85.0, 0.0, 1.0) var angulo_min_vertical: float = -55.0
+@export_range(0.0, 85.0, 1.0) var angulo_max_vertical: float = 45.0
 
 var bandeira_carregada: Node3D = null
 var offset_visual_bandeira: Vector3 = Vector3.ZERO
+var cabeca: Node3D = null
+var rotacao_horizontal: float = 0.0
+var rotacao_vertical: float = 0.0
 
 func _ready() -> void:
+	cabeca = get_node_or_null("Head") as Node3D
+	if cabeca:
+		cabeca.rotation_order = EULER_ORDER_YXZ
+		rotacao_horizontal = cabeca.rotation.y
+		rotacao_vertical = clampf(
+			cabeca.rotation.x,
+			deg_to_rad(angulo_min_vertical),
+			deg_to_rad(angulo_max_vertical)
+		)
+		cabeca.rotation = Vector3(rotacao_vertical, rotacao_horizontal, 0.0)
+
 	var bandeiras := get_tree().root.find_child("bandeira", true, false)
 	if not bandeiras:
 		return
@@ -19,6 +36,45 @@ func _ready() -> void:
 			# Impede que o corpo físico tombe antes de o jogador encostar nele.
 			bandeira.freeze = true
 			bandeira.lock_rotation = true
+
+func _unhandled_input(event: InputEvent) -> void:
+	if get_tree().paused:
+		return
+
+	var tecla := event as InputEventKey
+	if event.is_action_pressed("ui_cancel") or (tecla and tecla.pressed and not tecla.echo and tecla.keycode == KEY_ESCAPE):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			get_viewport().set_input_as_handled()
+		return
+
+	var botao_mouse := event as InputEventMouseButton
+	if botao_mouse and botao_mouse.button_index == MOUSE_BUTTON_LEFT and botao_mouse.pressed:
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			get_viewport().set_input_as_handled()
+		return
+
+	var movimento_mouse := event as InputEventMouseMotion
+	if movimento_mouse and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if is_instance_valid(cabeca):
+			rotacao_horizontal -= movimento_mouse.relative.x * sensibilidade_mouse
+			rotacao_vertical = clampf(
+				rotacao_vertical - movimento_mouse.relative.y * sensibilidade_mouse,
+				deg_to_rad(angulo_min_vertical),
+				deg_to_rad(angulo_max_vertical)
+			)
+			# Gira apenas o pivô da câmera sem rotacionar o personagem.
+			cabeca.rotation = Vector3(rotacao_vertical, rotacao_horizontal, 0.0)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _exit_tree() -> void:
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _physics_process(delta):
 	if has_meta("congelado") and get_meta("congelado"):
