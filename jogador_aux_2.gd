@@ -17,7 +17,6 @@ func _physics_process(delta: float) -> void:
 	if has_meta("congelado") and bool(get_meta("congelado")):
 		super._physics_process(delta)
 		return
-	animator_jogador.play("mixamo_com")	
 	var principal := _obter_principal()
 	var congelamento_principal := _componente_congelamento(principal)
 	if congelamento_principal and congelamento_principal.esta_congelado:
@@ -25,16 +24,20 @@ func _physics_process(delta: float) -> void:
 
 	var aliado_congelado := _encontrar_aliado_congelado(principal, congelamento_principal)
 	if is_instance_valid(aliado_congelado):
-		
 		_resgatar_aliado(aliado_congelado, delta)
+		_atualizar_animacao()
 		return
 
-	if not principal_ja_foi_congelado and not is_instance_valid(bandeira_carregada):
-		_defender_sem_avancar(delta)
-		return
-
-	# O caminho para as bandeiras e o retorno usam movimento evasivo.
+	# Continua buscando bandeiras enquanto não houver um aliado congelado para resgatar.
 	super._physics_process(delta)
+	_atualizar_animacao()
+
+func _atualizar_animacao() -> void:
+	if Vector2(velocity.x, velocity.z).length() > 0.1:
+		if animator_jogador.current_animation != "mixamo_com" or not animator_jogador.is_playing():
+			animator_jogador.play("mixamo_com")
+	elif animator_jogador.is_playing():
+		animator_jogador.stop()
 	
 
 func _obter_principal() -> Node3D:
@@ -46,13 +49,8 @@ func _componente_congelamento(personagem: Node3D) -> Congelamento:
 	return personagem.get_node_or_null("Congelamento") as Congelamento
 
 func _encontrar_aliado_congelado(principal: Node3D, componente_principal: Congelamento) -> Node3D:
-
 	if is_instance_valid(principal) and componente_principal and componente_principal.esta_congelado:
 		return principal
-	var auxiliar_1 := get_tree().root.find_child("jogador_aux_1", true, false) as Node3D
-	var componente_auxiliar := _componente_congelamento(auxiliar_1)
-	if componente_auxiliar and componente_auxiliar.esta_congelado:
-		return auxiliar_1
 	return null
 
 func _resgatar_aliado(aliado: Node3D, delta: float) -> void:
@@ -124,17 +122,23 @@ func _direcao_com_evasao(destino: Vector3) -> Vector3:
 	direcao = direcao.normalized()
 	var evasao := _calcular_vetor_evasao_bots()
 	if evasao.length_squared() > 0.001:
-		direcao = (direcao + evasao * forca_evasao_bots).normalized()
+		var direcao_ajustada := direcao + evasao * forca_evasao_bots
+		if direcao_ajustada.length_squared() > 0.001:
+			direcao = direcao_ajustada.normalized()
 	return direcao
 
 func _calcular_vetor_evasao_bots() -> Vector3:
 	var evasao := Vector3.ZERO
+	var componente_propria := get_node_or_null("Congelamento") as Congelamento
+	var zona_toque := componente_propria.distancia_toque + 0.5 if componente_propria else 1.7
 	for bot in get_tree().get_nodes_in_group("time_b"):
 		if not (bot is Node3D) or (bot.has_meta("congelado") and bool(bot.get_meta("congelado"))):
 			continue
 		var diferenca: Vector3 = global_position - bot.global_position
 		diferenca.y = 0.0
 		var distancia := diferenca.length()
+		if distancia <= zona_toque:
+			continue
 		if distancia > 0.01 and distancia < distancia_evasao_bots:
 			evasao += diferenca.normalized() * ((distancia_evasao_bots - distancia) / distancia_evasao_bots)
 	return evasao

@@ -115,11 +115,13 @@ func _physics_process(delta):
 	if direcao:
 		velocity.x = direcao.x * velocidade
 		velocity.z = direcao.z * velocidade
-		animator_j_principal.play("andando")
+		if animator_j_principal.current_animation != "andando" or not animator_j_principal.is_playing():
+			animator_j_principal.play("andando")
 	else:
 		velocity.x = move_toward(velocity.x, 0, velocidade)
 		velocity.z = move_toward(velocity.z, 0, velocidade)
-		animator_j_principal.play("parado")
+		if animator_j_principal.current_animation != "parado" or not animator_j_principal.is_playing():
+			animator_j_principal.play("parado")
 
 	# Aplica gravidade
 	if not is_on_floor():

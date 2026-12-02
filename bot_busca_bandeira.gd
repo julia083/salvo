@@ -80,7 +80,8 @@ func _processar_retorno() -> void:
 		bandeira_carregada = null
 		estado = Estado.BUSCANDO
 		return
-	_mover_para(Vector3(global_position.x, global_position.y, -0.35))
+	var z_destino := 0.35 if entregar_em_z_positivo else -0.35
+	_mover_para(Vector3(global_position.x, global_position.y, z_destino))
 	_atualizar_posicao_bandeira()
 
 func _mover_para(destino: Vector3) -> void:

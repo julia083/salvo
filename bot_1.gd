@@ -30,11 +30,11 @@ func _physics_process(delta):
 			# Faz o bot olhar para o alvo usando a posição global
 			look_at(Vector3(alvo_atual.global_position.x, global_position.y, alvo_atual.global_position.z), Vector3.UP)
 		else:
-			velocity.x = move_toward(velocity.x, 0, velocidade)
-			velocity.z = move_toward(velocity.z, 0, velocidade)
+			velocity.x = move_toward(velocity.x, 0.0, velocidade * delta)
+			velocity.z = move_toward(velocity.z, 0.0, velocidade * delta)
 	else:
-		velocity.x = move_toward(velocidade, 0, velocidade)
-		velocity.z = move_toward(velocidade, 0, velocidade)
+		velocity.x = move_toward(velocity.x, 0.0, velocidade * delta)
+		velocity.z = move_toward(velocity.z, 0.0, velocidade * delta)
 
 	move_and_slide()
 

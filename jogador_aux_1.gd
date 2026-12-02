@@ -3,11 +3,17 @@ extends CharacterBody3D
 @export var velocidade: float = 3.8
 @export var gravidade: float = 9.8
 @export var distancia_interacao: float = 2.2
+@export var distancia_resgate: float = 1.4
 @export var alcance_z: float = 3.5
+@export var alcance_oponente: float = 6.0
 @export var limite_x: float = 10.5
 
 @onready var animator_jogador1 = $andando/AnimationPlayer
 var direcao_patrulha: float = -1.0
+var z_guarda: float = 0.0
+
+func _ready() -> void:
+	z_guarda = global_position.z
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -20,57 +26,109 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0.0
 		move_and_slide()
 		return
-	animator_jogador1.play("mixamo_com")
-	var bot_alvo := _encontrar_bot_invasor()
-	if is_instance_valid(bot_alvo):
-		_perseguir_no_eixo_x(bot_alvo)
+
+	var aliado_congelado := _encontrar_aliado_congelado()
+	if is_instance_valid(aliado_congelado):
+		_resgatar_aliado(aliado_congelado)
 	else:
-		_patrulhar()
+		var oponente := _encontrar_oponente_proximo()
+		if is_instance_valid(oponente):
+			_perseguir_oponente(oponente)
+		else:
+			_patrulhar_eixo_x()
 
-	# Este defensor mantém sempre z fixo e só se desloca no eixo X.
-	velocity.z = 0.0
 	move_and_slide()
+	_atualizar_animacao()
 
-func _encontrar_bot_invasor() -> Node3D:
+func _encontrar_aliado_congelado() -> Node3D:
 	var mais_proximo: Node3D = null
 	var menor_distancia := INF
-	for bot in get_tree().get_nodes_in_group("time_b"):
-		if not (bot is Node3D) or bot.name not in ["bot2", "bot3"]:
+	for nome in ["jogador_principal", "jogador_aux_2"]:
+		var aliado := get_tree().root.find_child(nome, true, false) as Node3D
+		if not is_instance_valid(aliado):
 			continue
-		if bot.global_position.z < 0.0:
+		var componente := aliado.get_node_or_null("Congelamento") as Congelamento
+		if not componente or not componente.esta_congelado:
 			continue
-		var componente := bot.get_node_or_null("Congelamento") as Congelamento
-		if not componente or componente.esta_congelado:
-			continue
-		var diferenca_z := absf(bot.global_position.z - global_position.z)
-		if diferenca_z > alcance_z:
-			continue
-		var distancia_x := absf(bot.global_position.x - global_position.x)
-		if distancia_x < menor_distancia:
-			menor_distancia = distancia_x
-			mais_proximo = bot
+		var distancia := global_position.distance_squared_to(aliado.global_position)
+		if distancia < menor_distancia:
+			menor_distancia = distancia
+			mais_proximo = aliado
 	return mais_proximo
 
-func _perseguir_no_eixo_x(bot: Node3D) -> void:
-	var diferenca_x := bot.global_position.x - global_position.x
-	var diferenca_z := absf(bot.global_position.z - global_position.z)
-	var distancia := Vector2(diferenca_x, diferenca_z).length()
-	if distancia <= distancia_interacao:
-		var componente := bot.get_node_or_null("Congelamento") as Congelamento
-		if componente and not componente.esta_congelado:
-			componente.congelar()
+func _resgatar_aliado(aliado: Node3D) -> void:
+	var direcao := aliado.global_position - global_position
+	direcao.y = 0.0
+	var distancia := direcao.length()
+	if distancia <= distancia_resgate:
 		velocity.x = 0.0
+		velocity.z = 0.0
+		var componente := aliado.get_node_or_null("Congelamento") as Congelamento
+		if componente:
+			componente.descongelar()
 		return
 
-	if absf(diferenca_x) > 0.45:
-		velocity.x = signf(diferenca_x) * velocidade
-		look_at(Vector3(bot.global_position.x, global_position.y, global_position.z), Vector3.UP)
-	else:
-		velocity.x = 0.0
+	direcao = direcao.normalized()
+	velocity.x = direcao.x * velocidade
+	velocity.z = direcao.z * velocidade
+	look_at(global_position + direcao, Vector3.UP)
 
-func _patrulhar() -> void:
+func _encontrar_oponente_proximo() -> Node3D:
+	var mais_proximo: Node3D = null
+	var menor_distancia := INF
+	for oponente in get_tree().get_nodes_in_group("time_b"):
+		if not (oponente is Node3D) or oponente.global_position.z < 0.0:
+			continue
+		var componente := oponente.get_node_or_null("Congelamento") as Congelamento
+		if not componente or componente.esta_congelado:
+			continue
+		var diferenca_z := absf(oponente.global_position.z - global_position.z)
+		if diferenca_z > alcance_z:
+			continue
+		var distancia := Vector2(
+			oponente.global_position.x - global_position.x,
+			oponente.global_position.z - global_position.z
+		).length()
+		if distancia > alcance_oponente:
+			continue
+		if distancia < menor_distancia:
+			menor_distancia = distancia
+			mais_proximo = oponente
+	return mais_proximo
+
+func _perseguir_oponente(oponente: Node3D) -> void:
+	var direcao := oponente.global_position - global_position
+	direcao.y = 0.0
+	var distancia := direcao.length()
+	if distancia <= distancia_interacao:
+		var componente := oponente.get_node_or_null("Congelamento") as Congelamento
+		if componente and not componente.esta_congelado:
+			componente.congelar()
+		if componente and componente.esta_congelado:
+			velocity.x = 0.0
+			velocity.z = 0.0
+			return
+
+	if distancia > 0.01:
+		direcao = direcao.normalized()
+		velocity.x = direcao.x * velocidade
+		velocity.z = direcao.z * velocidade
+		look_at(global_position + direcao, Vector3.UP)
+	else:
+		_patrulhar_eixo_x()
+
+func _patrulhar_eixo_x() -> void:
 	if global_position.x >= limite_x:
 		direcao_patrulha = -1.0
 	elif global_position.x <= -limite_x:
 		direcao_patrulha = 1.0
-	velocity.x = direcao_patrulha * velocidade
+	var direcao := Vector3(direcao_patrulha, 0.0, clampf(z_guarda - global_position.z, -0.5, 0.5)).normalized()
+	velocity.x = direcao.x * velocidade
+	velocity.z = direcao.z * velocidade
+
+func _atualizar_animacao() -> void:
+	if Vector2(velocity.x, velocity.z).length() > 0.1:
+		if animator_jogador1.current_animation != "mixamo_com" or not animator_jogador1.is_playing():
+			animator_jogador1.play("mixamo_com")
+	elif animator_jogador1.is_playing():
+		animator_jogador1.stop()
