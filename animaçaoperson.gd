@@ -4,6 +4,7 @@ extends CharacterBody3D
 @export var gravidade: float = 9.8
 @export var distancia_interacao: float = 1.4
 
+@onready var animator = $AnimationPlayer
 var alvo_atual: Node3D = null
 var direcao_patrulha: float = 1.0
 
@@ -36,7 +37,7 @@ func _physics_process(delta: float) -> void:
 		_patrulhar_sem_alvo()
 
 	move_and_slide()
-
+	animator.play("andando")
 func _escolher_alvo() -> Node3D:
 	# Primeiro socorre qualquer aliado congelado (bots 2 e 3); depois caça jogadores ativos.
 	var aliado_congelado := _mais_proximo_em_grupo("time_b", true)

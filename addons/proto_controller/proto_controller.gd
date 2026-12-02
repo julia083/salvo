@@ -9,6 +9,7 @@ extends CharacterBody3D
 @export_range(-85.0, 0.0, 1.0) var angulo_min_vertical: float = -55.0
 @export_range(0.0, 85.0, 1.0) var angulo_max_vertical: float = 45.0
 
+@onready var animator_j_principal = $"animaçaoperson/AnimationPlayer"
 var bandeira_carregada: Node3D = null
 var offset_visual_bandeira: Vector3 = Vector3.ZERO
 var cabeca: Node3D = null
@@ -114,9 +115,11 @@ func _physics_process(delta):
 	if direcao:
 		velocity.x = direcao.x * velocidade
 		velocity.z = direcao.z * velocidade
+		animator_j_principal.play("andando")
 	else:
 		velocity.x = move_toward(velocity.x, 0, velocidade)
 		velocity.z = move_toward(velocity.z, 0, velocidade)
+		animator_j_principal.play("parado")
 
 	# Aplica gravidade
 	if not is_on_floor():

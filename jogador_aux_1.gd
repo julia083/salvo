@@ -6,6 +6,7 @@ extends CharacterBody3D
 @export var alcance_z: float = 3.5
 @export var limite_x: float = 10.5
 
+@onready var animator_jogador1 = $andando/AnimationPlayer
 var direcao_patrulha: float = -1.0
 
 func _physics_process(delta: float) -> void:
@@ -19,7 +20,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0.0
 		move_and_slide()
 		return
-
+	animator_jogador1.play("mixamo_com")
 	var bot_alvo := _encontrar_bot_invasor()
 	if is_instance_valid(bot_alvo):
 		_perseguir_no_eixo_x(bot_alvo)

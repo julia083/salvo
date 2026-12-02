@@ -3,6 +3,7 @@ extends "res://bot_busca_bandeira.gd"
 @export var distancia_resgate: float = 1.4
 @export var distancia_evasao_bots: float = 5.0
 @export var forca_evasao_bots: float = 1.3
+@onready var animator_jogador= $andando/AnimationPlayer
 
 var principal_ja_foi_congelado: bool = false
 
@@ -16,7 +17,7 @@ func _physics_process(delta: float) -> void:
 	if has_meta("congelado") and bool(get_meta("congelado")):
 		super._physics_process(delta)
 		return
-
+	animator_jogador.play("mixamo_com")	
 	var principal := _obter_principal()
 	var congelamento_principal := _componente_congelamento(principal)
 	if congelamento_principal and congelamento_principal.esta_congelado:
@@ -24,6 +25,7 @@ func _physics_process(delta: float) -> void:
 
 	var aliado_congelado := _encontrar_aliado_congelado(principal, congelamento_principal)
 	if is_instance_valid(aliado_congelado):
+		
 		_resgatar_aliado(aliado_congelado, delta)
 		return
 
@@ -33,6 +35,7 @@ func _physics_process(delta: float) -> void:
 
 	# O caminho para as bandeiras e o retorno usam movimento evasivo.
 	super._physics_process(delta)
+	
 
 func _obter_principal() -> Node3D:
 	return get_tree().root.find_child("jogador_principal", true, false) as Node3D
@@ -43,6 +46,7 @@ func _componente_congelamento(personagem: Node3D) -> Congelamento:
 	return personagem.get_node_or_null("Congelamento") as Congelamento
 
 func _encontrar_aliado_congelado(principal: Node3D, componente_principal: Congelamento) -> Node3D:
+
 	if is_instance_valid(principal) and componente_principal and componente_principal.esta_congelado:
 		return principal
 	var auxiliar_1 := get_tree().root.find_child("jogador_aux_1", true, false) as Node3D
