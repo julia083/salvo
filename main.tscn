@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dp8g0bs3vfs8i" path="res://gerenciador_bandeiras.gd" id="9_bandeiras"]
 [ext_resource type="Script" uid="uid://q6mvw3bcaxv7" path="res://placar_bandeiras.gd" id="10_placar"]
 [ext_resource type="Shader" uid="uid://1o6iwwxicw8c" path="res://main.gdshader" id="15_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://cpnhjxhq8hp3s" path="res://menu_inicial.tscn" id="17_yaehf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsfqu"]
 albedo_color = Color(0.21568628, 0.23921569, 0.019607844, 1)
@@ -278,7 +279,7 @@ shape = SubResource("CapsuleShape3D_rob1n")
 [node name="bandeira" parent="bandeira" unique_id=1877518213 instance=ExtResource("1_vivmo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1588373, 3.6358006, -14.791272)
 
-[node name="Plano" parent="bandeira/bandeira/Cilindro" parent_id_path=PackedInt32Array(1877518213, 777976496) index="0" unique_id=1827317296]
+[node name="Plano" parent="bandeira/bandeira/Cilindro" parent_id_path=PackedInt32Array(1877518213, 1531855310) index="0" unique_id=883582743]
 surface_material_override/0 = SubResource("ShaderMaterial_getpj")
 
 [node name="luz_time_jogador" type="DirectionalLight3D" parent="." unique_id=1145510669]
@@ -344,6 +345,8 @@ text = "Reiniciar"
 custom_minimum_size = Vector2(150, 48)
 layout_mode = 2
 text = "Encerrar jogo"
+
+[node name="Control" parent="." unique_id=1645668360 instance=ExtResource("17_yaehf")]
 
 [editable path="jogadores/jogador_principal"]
 [editable path="bandeira/bandeira"]
