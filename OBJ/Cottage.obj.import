@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b2f8wysfn4npu"
+path="res://.godot/imported/Cottage.obj-83a8cc571eccd0218553a764e7f3f5d1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Cottage.obj-83a8cc571eccd0218553a764e7f3f5d1.mesh"]
+
+source_file="res://OBJ/Cottage.obj"
+dest_files=["res://.godot/imported/Cottage.obj-83a8cc571eccd0218553a764e7f3f5d1.mesh", "res://.godot/imported/Cottage.obj-83a8cc571eccd0218553a764e7f3f5d1.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
