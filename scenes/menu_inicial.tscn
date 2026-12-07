@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://cpnhjxhq8hp3s"]
+
+[ext_resource type="Script" uid="uid://cq1g4taqajybl" path="res://scripts/menu_inicial.gd" id="1_eap13"]
+[ext_resource type="FontFile" uid="uid://dwh86n02idvyw" path="res://fonts/Graduate,Press_Start_2P/Graduate/Graduate-Regular.ttf" id="1_u4fxu"]
+[ext_resource type="Texture2D" uid="uid://dgfs8kdv2fhmg" path="res://bg/opcao3.jpeg" id="2_eg8ak"]
+
+[sub_resource type="Theme" id="Theme_eap13"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktf6r"]
+bg_color = Color(0.8785218, 0.815106, 0.23487577, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = 15.0
+expand_margin_top = 5.0
+expand_margin_right = 15.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ttr8g"]
+bg_color = Color(0.8785218, 0.815106, 0.23487577, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tvy4"]
+
+[sub_resource type="Theme" id="Theme_pme7s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7do68"]
+bg_color = Color(0.8785218, 0.815106, 0.23487577, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = 15.0
+expand_margin_top = 5.0
+expand_margin_right = 15.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d7jsh"]
+bg_color = Color(0.7966821, 0.76984525, 0.9888846, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_38bte"]
+bg_color = Color(0.8785218, 0.815106, 0.23487577, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = 15.0
+expand_margin_top = 5.0
+expand_margin_right = 15.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1v8tx"]
+bg_color = Color(0.76862746, 0.70980394, 0.16862746, 1)
+
+[node name="Control" type="Control" unique_id=1645668360]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 5.0
+offset_right = -1.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eap13")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=691895082]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 2044.0
+offset_bottom = 1152.0
+texture = ExtResource("2_eg8ak")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="." unique_id=1487378529]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -104.0
+offset_top = 148.0
+offset_right = 117.0
+offset_bottom = 245.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_fonts/font = ExtResource("1_u4fxu")
+theme_override_font_sizes/font_size = 60
+text = "Salvo!"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1701221824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -3.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2521511]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=395629043]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 25
+
+[node name="btn_jogar" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=674712598]
+layout_mode = 2
+theme = SubResource("Theme_eap13")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_u4fxu")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ktf6r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ttr8g")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_0tvy4")
+text = "Jogar"
+
+[node name="botao_tutorial" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1518709227]
+layout_mode = 2
+theme = SubResource("Theme_pme7s")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_u4fxu")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_7do68")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d7jsh")
+text = "Tutorial"
+
+[node name="btn_sair" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1938987842]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(0.66245234, 0.66245234, 0.6624523, 1)
+theme_override_fonts/font = ExtResource("1_u4fxu")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_38bte")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1v8tx")
+text = "Sair
+"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=376813932]
+layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/btn_jogar" to="." method="_on_btn_jogar_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/btn_sair" to="." method="_on_btn_sair_pressed"]

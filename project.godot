@@ -13,7 +13,6 @@ config_version=5
 config/name="Salvo"
 run/main_scene="uid://d34r8t51qh5u1"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
 [display]
 

@@ -1,4 +1,4 @@
-extends "res://bot_busca_bandeira.gd"
+extends "res://scripts/bot_busca_bandeira.gd"
 
 @export var distancia_resgate: float = 1.4
 @export var distancia_evasao_bots: float = 5.0

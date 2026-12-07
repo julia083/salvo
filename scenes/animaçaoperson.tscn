@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b18wr3btumfeh"]
 
 [ext_resource type="PackedScene" uid="uid://dnoendc1ssl0p" path="res://modelsp/animaçaoperson.glb" id="1_caei8"]
-[ext_resource type="Script" uid="uid://djbsraxow6b0n" path="res://scripttesteanimacao.gd" id="2_fpk53"]
+[ext_resource type="Script" uid="uid://djbsraxow6b0n" path="res://scripts/scripttesteanimacao.gd" id="2_fpk53"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wfeq3"]
 
