@@ -15,6 +15,7 @@ func _ready() -> void:
 	if get_tree().root.has_meta("pular_menu_inicial") and bool(get_tree().root.get_meta("pular_menu_inicial")):
 		get_tree().root.remove_meta("pular_menu_inicial")
 		get_tree().paused = false
+		_exibir_placar()
 		_fechar_menu()
 		return
 
@@ -53,14 +54,18 @@ func _conectar_botao_tutorial() -> void:
 		push_warning("Menu: botão de tutorial '%s' não encontrado." % nome_btn_tutorial)
 
 func _fechar_menu() -> void:
-	var pai := get_parent()
-	if pai is CanvasLayer:
-		pai.queue_free()
-	else:
-		queue_free()
+	queue_free()
+
+func _exibir_placar() -> void:
+	var camada_hud := get_parent()
+	if camada_hud is CanvasLayer:
+		var placar := camada_hud.get_node_or_null("Placar")
+		if placar:
+			placar.visible = true
 
 func _on_btn_jogar_pressed() -> void:
 	get_tree().paused = false
+	_exibir_placar()
 	# Se o jogador captura o mouse, descomente a linha abaixo:
 	# Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_fechar_menu()
