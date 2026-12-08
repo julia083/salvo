@@ -1,0 +1,620 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tutorial_controlador.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_proto"]
+[ext_resource type="PackedScene" uid="uid://dnoendc1ssl0p" path="res://modelsp/animaçaoperson.glb" id="3_anim"]
+[ext_resource type="Script" uid="uid://tuoleb80fbq7" path="res://scripts/equipe.gd" id="4_eqp"]
+[ext_resource type="Script" uid="uid://dtokexgflllre" path="res://scripts/congelamento.gd" id="5_cong"]
+[ext_resource type="PackedScene" uid="uid://dwnoste46wosl" path="res://modelsp/andando.fbx" id="6_and"]
+[ext_resource type="Script" path="res://scripts/npc_tutorial.gd" id="7_npc"]
+[ext_resource type="Script" uid="uid://dp8g0bs3vfs8i" path="res://scripts/gerenciador_bandeiras.gd" id="8_ger"]
+[ext_resource type="PackedScene" uid="uid://ui3un44k443a" path="res://addons/flag/scene.gltf" id="9_flag"]
+[ext_resource type="PackedScene" uid="uid://dk723mxikrbui" path="res://OBJ/van.fbx" id="18_vc5cj"]
+[ext_resource type="Texture2D" uid="uid://dovu3tqyf0aic" path="res://demo/assets/textures/grass_07_baseColor_1k.png" id="19_nvyfr"]
+[ext_resource type="Texture2D" uid="uid://chghk5v42s5xk" path="res://demo/assets/textures/ground_08_basecolor_1k.png" id="20_ty1g6"]
+[ext_resource type="Texture2D" uid="uid://bodxa80ctfhi6" path="res://demo/assets/textures/sky_118_2k.png" id="21_j2jfr"]
+[ext_resource type="PackedScene" uid="uid://ce0leahtwuh27" path="res://OBJ/Park_Bench02.fbx" id="22_bjg73"]
+[ext_resource type="ArrayMesh" uid="uid://blq4mgbls0fjg" path="res://OBJ/Tent.obj" id="23_bu4jf"]
+[ext_resource type="ArrayMesh" uid="uid://cb1t4bko4h3no" path="res://OBJ/PicnicBasket.obj" id="24_o7ddy"]
+[ext_resource type="ArrayMesh" uid="uid://broof4fdrgb7q" path="res://OBJ/CHAHIN_JAM_JAR.obj" id="25_0loja"]
+[ext_resource type="PackedScene" uid="uid://d2pp1gax5v27s" path="res://OBJ/food_dinner.fbx" id="26_ids8r"]
+[ext_resource type="PackedScene" uid="uid://b683agua134rk" path="res://OBJ/Pine_5.fbx" id="27_dnhof"]
+[ext_resource type="PackedScene" uid="uid://dy45qdhsjyrvl" path="res://OBJ/CommonTree_1.fbx" id="28_1v6qk"]
+[ext_resource type="PackedScene" uid="uid://brrf6q8b6g6y8" path="res://OBJ/Bush_Large.fbx" id="29_augu2"]
+[ext_resource type="PackedScene" uid="uid://w3nkvtv53ann" path="res://OBJ/Cabin_shed.fbx" id="30_tm6hj"]
+[ext_resource type="Texture2D" uid="uid://g80pbqtklcws" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="31_nrm"]
+[ext_resource type="FontFile" uid="uid://dwh86n02idvyw" path="res://fonts/Graduate,Press_Start_2P/Graduate/Graduate-Regular.ttf" id="12_font"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_flag"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_alvo"]
+inner_radius = 0.75
+outer_radius = 1.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_marcador"]
+albedo_color = Color(1, 0.86, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.15, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_painel_guia"]
+bg_color = Color(0.08, 0.11, 0.16, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.82, 0.24, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dica_controles"]
+bg_color = Color(0.08, 0.11, 0.16, 0.76)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.25)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_amarelo"]
+bg_color = Color(0.8785218, 0.815106, 0.23487577, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_amarelo_hover"]
+bg_color = Color(0.95, 0.89, 0.35, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_painel_conclusao"]
+bg_color = Color(0.08, 0.11, 0.16, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.82, 0.24, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsfqu"]
+albedo_color = Color(0.21568628, 0.23921569, 0.019607844, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfeq3"]
+albedo_color = Color(1, 0.2901961, 0.19607843, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ja7cm"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a758i"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbuda"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ojeok"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_yaehf"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null
+}
+world_background = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_074og"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_cegan"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_074og")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_facbu"]
+name = "grass_07_baseColor_1k"
+albedo_texture = ExtResource("19_nvyfr")
+normal_texture = ExtResource("31_nrm")
+normal_depth = 0.25
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_h8e4i"]
+name = "ground_08_basecolor_1k"
+id = 1
+albedo_texture = ExtResource("20_ty1g6")
+normal_texture = ExtResource("31_nrm")
+normal_depth = 0.25
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_82xsv"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_cegan")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_facbu"), SubResource("Terrain3DTextureAsset_h8e4i")])
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_h3uhx"]
+panorama = ExtResource("21_j2jfr")
+
+[sub_resource type="Sky" id="Sky_8m7dx"]
+sky_material = SubResource("PanoramaSkyMaterial_h3uhx")
+
+[sub_resource type="Environment" id="Environment_utjk5"]
+background_mode = 2
+sky = SubResource("Sky_8m7dx")
+[node name="Tutorial" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="chao" type="CSGCombiner3D" parent="." unique_id=1685047696]
+use_collision = true
+
+[node name="campo" type="CSGBox3D" parent="chao" unique_id=1078506123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045440674, -0.39728832, 0.16579247)
+visible = false
+size = Vector3(24, 1, 50)
+material = SubResource("StandardMaterial3D_xsfqu")
+
+[node name="linha" type="CSGBox3D" parent="chao" unique_id=874812197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32941794, 0)
+size = Vector3(24, 0.68, 0.15)
+material = SubResource("StandardMaterial3D_wfeq3")
+
+[node name="paredes_contencao" type="CSGCombiner3D" parent="." unique_id=326252319]
+use_collision = true
+
+[node name="parede1" type="CSGBox3D" parent="paredes_contencao" unique_id=1495728498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.211331, 0.93515205, 0)
+size = Vector3(1, 6, 50)
+material = SubResource("StandardMaterial3D_ja7cm")
+
+[node name="parede2" type="CSGBox3D" parent="paredes_contencao" unique_id=1787577232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.446173, 1.0245647, 0)
+size = Vector3(1, 6, 50)
+material = SubResource("StandardMaterial3D_a758i")
+
+[node name="parede3" type="CSGBox3D" parent="paredes_contencao" unique_id=31332105]
+transform = Transform3D(-0.0069946297, 0, -0.9999755, 0, 1, 0, 0.9999755, 0, -0.0069946297, -0.4110613, 1.0470338, 25.239538)
+size = Vector3(1, 6, 25)
+material = SubResource("StandardMaterial3D_hbuda")
+
+[node name="parede4" type="CSGBox3D" parent="paredes_contencao" unique_id=1632681631]
+transform = Transform3D(-0.0069946297, 0, -0.9999755, 0, 1, 0, 0.9999755, 0, -0.0069946297, -0.4110613, 1.2325058, -25.367601)
+size = Vector3(1, 6, 25)
+material = SubResource("StandardMaterial3D_ojeok")
+
+[node name="luz_time_jogador" type="DirectionalLight3D" parent="." unique_id=1145510669]
+transform = Transform3D(0.9739835, 0.18845166, 0.12586561, -0.027992915, -0.451105, 0.8920318, 0.22488348, -0.8723476, -0.43409348, 0, 10.092688, -22.133898)
+
+[node name="luz_time_bots" type="DirectionalLight3D" parent="." unique_id=818042863]
+transform = Transform3D(0.920338, -0.3903039, 0.025318906, 0.27436545, 0.6903786, 0.6694033, -0.27875033, -0.6091307, 0.74246764, 0, 10.605663, 23.915485)
+
+[node name="Cenario" type="Node3D" parent="." unique_id=1380195327]
+
+[node name="van" parent="Cenario" unique_id=2018268614 instance=ExtResource("18_vc5cj")]
+transform = Transform3D(4.605927, 0, -1.9456197, 0, 5, 0, 1.9456197, 0, 4.605927, -11.841707, -3.2721734, 32.344086)
+
+[node name="Terrain3D" type="Terrain3D" parent="Cenario" unique_id=521844659]
+data_directory = "res://cenario"
+material = SubResource("Terrain3DMaterial_yaehf")
+assets = SubResource("Terrain3DAssets_82xsv")
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Cenario" unique_id=1506163847]
+environment = SubResource("Environment_utjk5")
+
+[node name="Park_Bench02" parent="Cenario" unique_id=840566437 instance=ExtResource("22_bjg73")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -21.246902, 0, -7.3605886)
+
+[node name="Tent" type="MeshInstance3D" parent="Cenario" unique_id=1858451533]
+transform = Transform3D(0.27902603, 0, 3.9902563, 0, 4, 0, -3.9902563, 0, 0.27902603, -26.710106, 2.6596723, 6.613964)
+mesh = ExtResource("23_bu4jf")
+
+[node name="Tent2" type="MeshInstance3D" parent="Cenario" unique_id=787627625]
+transform = Transform3D(3.6541817, 0, 1.6269466, 0, 4, 0, -1.6269466, 0, 3.6541817, 22.737118, 2.6596723, -20.558315)
+mesh = ExtResource("23_bu4jf")
+
+[node name="PicnicBasket" type="MeshInstance3D" parent="Cenario" unique_id=1526840126]
+transform = Transform3D(0.016223654, 0, 0.299561, 0, 0.3, 0, -0.299561, 0, 0.016223654, -21.744001, 3.0088203, -8.560963)
+mesh = ExtResource("24_o7ddy")
+
+[node name="ChahinJamJar" type="MeshInstance3D" parent="Cenario" unique_id=1200156932]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -21.762388, 3.3006234, -6.139202)
+mesh = ExtResource("25_0loja")
+
+[node name="food_dinner" parent="Cenario" unique_id=435365327 instance=ExtResource("26_ids8r")]
+transform = Transform3D(-0.65605897, 0, -0.7547096, 0, 1, 0, 0.7547096, 0, -0.65605897, -20.293907, 3.200006, -7.475529)
+
+[node name="Pine_5" parent="Cenario" unique_id=1243768648 instance=ExtResource("27_dnhof")]
+transform = Transform3D(-3.6567688, 0, -3.4099915, 0, 5, 0, 3.4099915, 0, -3.6567688, -28.390749, 0.08323765, 15.554756)
+
+[node name="CommonTree_1" parent="Cenario" unique_id=2010925009 instance=ExtResource("28_1v6qk")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -31.279362, 0, -6.686451)
+
+[node name="Bush_Large" parent="Cenario" unique_id=1705452038 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3.4209633, 0, -28.102165)
+
+[node name="CommonTree_2" parent="Cenario" unique_id=1236868663 instance=ExtResource("28_1v6qk")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -16.477703, 0, 26.247242)
+
+[node name="CommonTree_3" parent="Cenario" unique_id=1426238748 instance=ExtResource("28_1v6qk")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -25.72874, 0, -14.2106285)
+
+[node name="CommonTree_4" parent="Cenario" unique_id=939661222 instance=ExtResource("28_1v6qk")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 20.033054, 0, 18.969759)
+
+[node name="CommonTree_5" parent="Cenario" unique_id=1219733482 instance=ExtResource("28_1v6qk")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 24.966946, 0, -12.607117)
+
+[node name="CommonTree_6" parent="Cenario" unique_id=2127319153 instance=ExtResource("28_1v6qk")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 34.09464, 0, 5.0315275)
+
+[node name="Pine_6" parent="Cenario" unique_id=1545284189 instance=ExtResource("27_dnhof")]
+transform = Transform3D(-2.5075529, 0, 4.3257575, 0, 5, 0, -4.3257575, 0, -2.5075529, -2.3644924, 0.08323765, -43.52854)
+
+[node name="Pine_7" parent="Cenario" unique_id=301812429 instance=ExtResource("27_dnhof")]
+transform = Transform3D(4.6126904, 0, -1.9295301, 0, 5, 0, 1.9295301, 0, 4.6126904, -28.390749, 0.08323765, -32.057255)
+
+[node name="Pine_8" parent="Cenario" unique_id=865724543 instance=ExtResource("27_dnhof")]
+transform = Transform3D(-3.6567688, 0, -3.4099915, 0, 5, 0, 3.4099915, 0, -3.6567688, 46.97438, 0.08323765, -10.1014595)
+
+[node name="Pine_9" parent="Cenario" unique_id=1004753453 instance=ExtResource("27_dnhof")]
+transform = Transform3D(-3.6567688, 0, -3.4099915, 0, 5, 0, 3.4099915, 0, -3.6567688, 37.47664, 0.08323765, 15.554756)
+
+[node name="Pine_10" parent="Cenario" unique_id=1297127374 instance=ExtResource("27_dnhof")]
+transform = Transform3D(4.6025243, 0, 1.9536556, 0, 5, 0, -1.9536556, 0, 4.6025243, 20.20804, 0.08323765, 4.879303)
+
+[node name="Pine_11" parent="Cenario" unique_id=1220576122 instance=ExtResource("27_dnhof")]
+transform = Transform3D(2.2699533, 0, 4.455032, 0, 5, 0, -4.455032, 0, 2.2699533, 31.015, 0.08323765, -32.170795)
+
+[node name="Pine_12" parent="Cenario" unique_id=1666147997 instance=ExtResource("27_dnhof")]
+transform = Transform3D(-3.6567688, 0, -3.4099915, 0, 5, 0, 3.4099915, 0, -3.6567688, 15.777586, 0.08323765, 42.753162)
+
+[node name="Pine_13" parent="Cenario" unique_id=182630523 instance=ExtResource("27_dnhof")]
+transform = Transform3D(-4.6802974, 0, 1.7592087, 0, 5, 0, -1.7592087, 0, -4.6802974, -55.58915, 0.08323765, -2.3450432)
+
+[node name="CommonTree_7" parent="Cenario" unique_id=1586500611 instance=ExtResource("28_1v6qk")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 4.6858864, 0, -33.17705)
+
+[node name="Bush_Large2" parent="Cenario" unique_id=514117017 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18.824215, 0, -0.033728123)
+
+[node name="Bush_Large3" parent="Cenario" unique_id=794980956 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -16.464046, 0, 4.940283)
+
+[node name="Bush_Large4" parent="Cenario" unique_id=372766983 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18.824215, 0, -14.562217)
+
+[node name="Bush_Large5" parent="Cenario" unique_id=617205608 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -17.582012, 0, -19.034126)
+
+[node name="Bush_Large6" parent="Cenario" unique_id=439248341 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 14.963551, 0, -14.313776)
+
+[node name="Bush_Large7" parent="Cenario" unique_id=1915215276 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 13.224476, 0, -25.120892)
+
+[node name="Bush_Large8" parent="Cenario" unique_id=494503340 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18.824215, 0, -1.1464834)
+
+[node name="Bush_Large9" parent="Cenario" unique_id=862858812 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -16.960918, 0, 12.641909)
+
+[node name="Bush_Large10" parent="Cenario" unique_id=1307923189 instance=ExtResource("29_augu2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 15.212002, 0, 26.430294)
+
+[node name="Pine_14" parent="Cenario" unique_id=1931362635 instance=ExtResource("27_dnhof")]
+transform = Transform3D(4.6025243, 0, 1.9536556, 0, 5, 0, -1.9536556, 0, 4.6025243, 46.774597, 0.08323765, -30.542786)
+
+[node name="Cabin_shed" parent="Cenario" unique_id=1281033477 instance=ExtResource("30_tm6hj")]
+transform = Transform3D(55, 0, 0, 0, 55, 0, 0, 0, 55, 4.70173, -0.23206615, -58.496284)
+
+[node name="jogadores" type="Node3D" parent="."]
+
+[node name="jogador_principal" parent="jogadores" instance=ExtResource("2_proto")]
+transform = Transform3D(-0.99965596, 0, 0.026228368, 0, 1, 0, -0.026228368, 0, -0.99965596, 0, 0.5, 14)
+
+[node name="Mesh" parent="jogadores/jogador_principal" index="0"]
+visible = false
+
+[node name="Collider" parent="jogadores/jogador_principal" index="1"]
+transform = Transform3D(0.20330688, 0, -0.97911507, 0, 1, 0, 0.97911507, 0, 0.20330688, 0, 0.9, 0)
+
+[node name="Head" parent="jogadores/jogador_principal" index="2"]
+transform = Transform3D(-0.999206, 0, 0.039839737, 0, 1, 0, -0.039839737, 0, -0.999206, 0, 1.7, 0)
+
+[node name="Equipe" type="Node" parent="jogadores/jogador_principal"]
+script = ExtResource("4_eqp")
+
+[node name="animaçaoperson" parent="jogadores/jogador_principal" instance=ExtResource("3_anim")]
+
+[node name="Congelamento" type="Node" parent="jogadores/jogador_principal"]
+script = ExtResource("5_cong")
+
+[node name="aliado_treino" type="CharacterBody3D" parent="jogadores"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 8)
+script = ExtResource("7_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="jogadores/aliado_treino"]
+shape = SubResource("CapsuleShape3D_npc")
+
+[node name="andando" parent="jogadores/aliado_treino" instance=ExtResource("6_and")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.8545041, 0)
+
+[node name="Equipe" type="Node" parent="jogadores/aliado_treino"]
+script = ExtResource("4_eqp")
+
+[node name="Congelamento" type="Node" parent="jogadores/aliado_treino"]
+script = ExtResource("5_cong")
+
+[node name="bots" type="Node3D" parent="."]
+
+[node name="adversario_treino" type="CharacterBody3D" parent="bots"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 1.5, -5)
+script = ExtResource("7_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bots/adversario_treino"]
+shape = SubResource("CapsuleShape3D_npc")
+
+[node name="andando" parent="bots/adversario_treino" instance=ExtResource("6_and")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.8545041, 0)
+
+[node name="Equipe" type="Node" parent="bots/adversario_treino"]
+script = ExtResource("4_eqp")
+time = 1
+
+[node name="Congelamento" type="Node" parent="bots/adversario_treino"]
+script = ExtResource("5_cong")
+
+[node name="bandeira" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8454766, 0)
+script = ExtResource("8_ger")
+
+[node name="BandeiraReserva" type="Node3D" parent="."]
+
+[node name="flag4" parent="BandeiraReserva" instance=ExtResource("9_flag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.58, 7.15, -14)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BandeiraReserva/flag4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.58, -4.2, 0)
+shape = SubResource("CapsuleShape3D_flag")
+
+[node name="MarcadorAlvo" type="Node3D" parent="."]
+visible = false
+
+[node name="Anel" type="MeshInstance3D" parent="MarcadorAlvo"]
+mesh = SubResource("TorusMesh_alvo")
+surface_material_override/0 = SubResource("StandardMaterial3D_marcador")
+
+[node name="HUDTutorial" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="PainelGuia" type="PanelContainer" parent="HUDTutorial"]
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 570.0
+offset_bottom = 265.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel_guia")
+
+[node name="Margem" type="MarginContainer" parent="HUDTutorial/PainelGuia"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="Lista" type="VBoxContainer" parent="HUDTutorial/PainelGuia/Margem"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Topo" type="HBoxContainer" parent="HUDTutorial/PainelGuia/Margem/Lista"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="EtapaLabel" type="Label" parent="HUDTutorial/PainelGuia/Margem/Lista/Topo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.82, 0.24, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 14
+text = "ETAPA 1 DE 4"
+
+[node name="StatusBadge" type="Label" parent="HUDTutorial/PainelGuia/Margem/Lista/Topo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 14
+text = "EM ANDAMENTO"
+
+[node name="Titulo" type="Label" parent="HUDTutorial/PainelGuia/Margem/Lista"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 22
+text = "Movimentação e Câmera"
+
+[node name="RegraTexto" type="RichTextLabel" parent="HUDTutorial/PainelGuia/Margem/Lista"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "Instruções da etapa"
+fit_content = true
+scroll_active = false
+
+[node name="ChecklistTexto" type="RichTextLabel" parent="HUDTutorial/PainelGuia/Margem/Lista"]
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "Checklist"
+fit_content = true
+scroll_active = false
+
+[node name="BotaoVoltarMenu" type="Button" parent="HUDTutorial"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -225.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_amarelo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_amarelo_hover")
+text = "Voltar ao Menu"
+
+[node name="DicaControles" type="PanelContainer" parent="HUDTutorial"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -64.0
+offset_right = 640.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dica_controles")
+
+[node name="Margem" type="MarginContainer" parent="HUDTutorial/DicaControles"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="Texto" type="Label" parent="HUDTutorial/DicaControles/Margem"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 14
+text = "Controles: Clique na tela para câmera  |  WASD / Setas: mover  |  ESC: liberar mouse"
+
+[node name="PainelConclusao" type="PanelContainer" parent="HUDTutorial"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -210.0
+offset_right = 330.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel_conclusao")
+
+[node name="Margem" type="MarginContainer" parent="HUDTutorial/PainelConclusao"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="Conteudo" type="VBoxContainer" parent="HUDTutorial/PainelConclusao/Margem"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TituloConclusao" type="Label" parent="HUDTutorial/PainelConclusao/Margem/Conteudo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.82, 0.24, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 28
+text = "Tutorial Concluído!"
+horizontal_alignment = 1
+
+[node name="ResumoRegras" type="RichTextLabel" parent="HUDTutorial/PainelConclusao/Margem/Conteudo"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Resumo das Regras Oficiais de Salvo![/b]
+
+• [b]Objetivo:[/b] Atravesse a linha vermelha, pegue as bandeiras do time azul e traga-as para o lado vermelho. Vence o primeiro time a marcar [b]3 pontos[/b].
+• [b]Congelar Adversário:[/b] Encoste em um oponente para congelá-lo e fazê-lo soltar a bandeira (recarga de [b]5 segundos[/b]).
+• [b]Salvar Aliado:[/b] Encoste em qualquer aliado congelado para descongelá-lo imediatamente, sem recarga.
+• [b]Controles:[/b] Clique para travar a câmera no mouse, mova com [b]W A S D[/b] (ou setas) e use [b]ESC[/b] para liberar o cursor."
+fit_content = true
+scroll_active = false
+
+[node name="Botoes" type="HBoxContainer" parent="HUDTutorial/PainelConclusao/Margem/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnJogarPartida" type="Button" parent="HUDTutorial/PainelConclusao/Margem/Conteudo/Botoes"]
+custom_minimum_size = Vector2(185, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_amarelo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_amarelo_hover")
+text = "Jogar Partida"
+
+[node name="BtnRepetir" type="Button" parent="HUDTutorial/PainelConclusao/Margem/Conteudo/Botoes"]
+custom_minimum_size = Vector2(165, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_amarelo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_amarelo_hover")
+text = "Repetir"
+
+[node name="BtnVoltarMenu" type="Button" parent="HUDTutorial/PainelConclusao/Margem/Conteudo/Botoes"]
+custom_minimum_size = Vector2(185, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_amarelo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_amarelo_hover")
+text = "Voltar ao Menu"
+
+[editable path="jogadores/jogador_principal"]

@@ -61,6 +61,8 @@ func _physics_process(delta: float) -> void:
 			bandeira_alvo = null
 
 func _processar_busca() -> void:
+	if not is_instance_valid(bandeira_alvo):
+		bandeira_alvo = null
 	if not _bandeira_disponivel(bandeira_alvo):
 		_liberar_reserva(bandeira_alvo)
 		bandeira_alvo = _encontrar_bandeira()
@@ -134,15 +136,18 @@ func _encontrar_bandeira() -> Node3D:
 		mais_proxima.set_meta("reservada_por", self)
 	return mais_proxima
 
-func _bandeira_disponivel(bandeira: Node3D) -> bool:
-	if not is_instance_valid(bandeira) or bandeira.name not in nomes_bandeiras:
+func _bandeira_disponivel(bandeira: Variant) -> bool:
+	if not is_instance_valid(bandeira) or not (bandeira is Node3D):
 		return false
-	if bandeira.has_meta("capturada") and bandeira.get_meta("capturada"):
+	var no_bandeira := bandeira as Node3D
+	if no_bandeira.name not in nomes_bandeiras:
 		return false
-	var carregador = bandeira.get_meta("carregada_por") if bandeira.has_meta("carregada_por") else null
+	if no_bandeira.has_meta("capturada") and no_bandeira.get_meta("capturada"):
+		return false
+	var carregador = no_bandeira.get_meta("carregada_por") if no_bandeira.has_meta("carregada_por") else null
 	if is_instance_valid(carregador) and carregador != self:
 		return false
-	var z_bandeira := _obter_posicao_bandeira(bandeira).z
+	var z_bandeira := _obter_posicao_bandeira(no_bandeira).z
 	return z_bandeira > 0.0 if buscar_bandeiras_z_positivo else z_bandeira <= 0.0
 
 func _verificar_colisao_bandeira() -> void:
@@ -182,6 +187,8 @@ func _atualizar_posicao_bandeira() -> void:
 	if is_instance_valid(bandeira_carregada):
 		bandeira_carregada.global_position = global_position + Vector3(0.0, altura_bandeira_carregada, 0.0) + offset_visual_bandeira
 
-func _liberar_reserva(bandeira: Node3D) -> void:
-	if is_instance_valid(bandeira) and bandeira.has_meta("reservada_por") and bandeira.get_meta("reservada_por") == self:
-		bandeira.remove_meta("reservada_por")
+func _liberar_reserva(bandeira: Variant) -> void:
+	if is_instance_valid(bandeira) and bandeira is Node3D:
+		var no_bandeira := bandeira as Node3D
+		if no_bandeira.has_meta("reservada_por") and no_bandeira.get_meta("reservada_por") == self:
+			no_bandeira.remove_meta("reservada_por")

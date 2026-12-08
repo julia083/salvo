@@ -8,8 +8,10 @@ extends CharacterBody3D
 @export var sensibilidade_mouse: float = 0.003
 @export_range(-85.0, 0.0, 1.0) var angulo_min_vertical: float = -55.0
 @export_range(0.0, 85.0, 1.0) var angulo_max_vertical: float = 45.0
+@export var velocidade_rotacao_modelo: float = 12.0
 
 @onready var animator_j_principal = $"animaçaoperson/AnimationPlayer"
+@onready var modelo_visual: Node3D = get_node_or_null("animaçaoperson") as Node3D
 var bandeira_carregada: Node3D = null
 var offset_visual_bandeira: Vector3 = Vector3.ZERO
 var cabeca: Node3D = null
@@ -111,16 +113,17 @@ func _physics_process(delta):
 			direcao_base = camera_direita.normalized() * input_dir.x + camera_tras.normalized() * input_dir.y
 	var direcao := direcao_base.normalized()
 
-	# Movimenta o personagem
-	if direcao:
+	# Movimenta o personagem e gira apenas a malha visual para a direção do deslocamento
+	if direcao.length_squared() > 0.001:
 		velocity.x = direcao.x * velocidade
 		velocity.z = direcao.z * velocidade
-		if animator_j_principal.current_animation != "andando" or not animator_j_principal.is_playing():
+		_girar_modelo_para_direcao(direcao, delta)
+		if is_instance_valid(animator_j_principal) and (animator_j_principal.current_animation != "andando" or not animator_j_principal.is_playing()):
 			animator_j_principal.play("andando")
 	else:
 		velocity.x = move_toward(velocity.x, 0, velocidade)
 		velocity.z = move_toward(velocity.z, 0, velocidade)
-		if animator_j_principal.current_animation != "parado" or not animator_j_principal.is_playing():
+		if is_instance_valid(animator_j_principal) and (animator_j_principal.current_animation != "parado" or not animator_j_principal.is_playing()):
 			animator_j_principal.play("parado")
 
 	# Aplica gravidade
@@ -185,3 +188,11 @@ func _pegar_bandeira(bandeira: Node3D) -> void:
 		corpo_bandeira.collision_layer = 0
 		corpo_bandeira.collision_mask = 0
 	bandeira_carregada.global_position = global_position + Vector3(0.0, altura_bandeira_carregada, 0.0) + offset_visual_bandeira
+
+func _girar_modelo_para_direcao(direcao: Vector3, delta: float) -> void:
+	if not is_instance_valid(modelo_visual):
+		return
+	var angulo_alvo := atan2(direcao.x, direcao.z)
+	var rotacao_atual := modelo_visual.global_rotation
+	rotacao_atual.y = lerp_angle(rotacao_atual.y, angulo_alvo, clampf(velocidade_rotacao_modelo * delta, 0.0, 1.0))
+	modelo_visual.global_rotation = rotacao_atual
