@@ -1,0 +1,114 @@
+[1mdiff --git a/scenes/main.tscn b/scenes/main.tscn[m
+[1mindex ee76923..4595715 100644[m
+[1m--- a/scenes/main.tscn[m
+[1m+++ b/scenes/main.tscn[m
+[36m@@ -13,8 +13,6 @@[m
+ [ext_resource type="Script" uid="uid://bt2mitojrhaol" path="res://scripts/animaçaoperson.gd" id="11_5he1u"][m
+ [ext_resource type="Script" uid="uid://dp8g0bs3vfs8i" path="res://scripts/gerenciador_bandeiras.gd" id="12_5poiv"][m
+ [ext_resource type="PackedScene" uid="uid://ui3un44k443a" path="res://addons/flag/scene.gltf" id="13_2cjbq"][m
+[31m-[ext_resource type="PackedScene" uid="uid://do4dx67ga55gq" path="res://modelsp/bandeira blender.glb" id="14_chjal"][m
+[31m-[ext_resource type="Shader" uid="uid://1o6iwwxicw8c" path="res://main.gdshader" id="15_cjqg0"][m
+ [ext_resource type="Script" uid="uid://q6mvw3bcaxv7" path="res://scripts/placar_bandeiras.gd" id="16_vchkt"][m
+ [ext_resource type="PackedScene" uid="uid://cpnhjxhq8hp3s" path="res://scenes/menu_inicial.tscn" id="17_txyw0"][m
+ [ext_resource type="PackedScene" uid="uid://dk723mxikrbui" path="res://OBJ/van.fbx" id="18_vc5cj"][m
+[36m@@ -31,9 +29,6 @@[m
+ [ext_resource type="PackedScene" uid="uid://brrf6q8b6g6y8" path="res://OBJ/Bush_Large.fbx" id="29_augu2"][m
+ [ext_resource type="PackedScene" uid="uid://w3nkvtv53ann" path="res://OBJ/Cabin_shed.fbx" id="30_tm6hj"][m
+ [m
+[31m-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsfqu"][m
+[31m-albedo_color = Color(0.21568628, 0.23921569, 0.019607844, 1)[m
+[31m-[m
+ [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfeq3"][m
+ albedo_color = Color(1, 0.2901961, 0.19607843, 1)[m
+ [m
+[36m@@ -73,15 +68,6 @@[m [malbedo_color = Color(1, 1, 1, 0)[m
+ [m
+ [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rob1n"][m
+ [m
+[31m-[sub_resource type="ShaderMaterial" id="ShaderMaterial_getpj"][m
+[31m-render_priority = 0[m
+[31m-shader = ExtResource("15_cjqg0")[m
+[31m-shader_parameter/speed = 3.5[m
+[31m-shader_parameter/strength = 0.25[m
+[31m-shader_parameter/frequency = 4.0[m
+[31m-shader_parameter/pin_start = 0.0[m
+[31m-shader_parameter/pin_end = 0.5[m
+[31m-[m
+ [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_yaehf"][m
+ _shader_parameters = {[m
+ &"bias_distance": null,[m
+[36m@@ -170,12 +156,6 @@[m [msky = SubResource("Sky_8m7dx")[m
+ [node name="chao" type="CSGCombiner3D" parent="." unique_id=1685047696][m
+ use_collision = true[m
+ [m
+[31m-[node name="campo" type="CSGBox3D" parent="chao" unique_id=1078506123][m
+[31m-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045440674, -0.39728832, 0.16579247)[m
+[31m-visible = false[m
+[31m-size = Vector3(24, 1, 50)[m
+[31m-material = SubResource("StandardMaterial3D_xsfqu")[m
+[31m-[m
+ [node name="linha" type="CSGBox3D" parent="chao" unique_id=874812197][m
+ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32941794, 0)[m
+ size = Vector3(24, 0.68, 0.15)[m
+[36m@@ -366,12 +346,6 @@[m [mtransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9077926, 7.1249995, -23.01[m
+ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5220876, -5.3069286, 0)[m
+ shape = SubResource("CapsuleShape3D_rob1n")[m
+ [m
+[31m-[node name="bandeira" parent="bandeira" unique_id=1877518213 instance=ExtResource("14_chjal")][m
+[31m-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1588373, 3.6358006, -14.791272)[m
+[31m-[m
+[31m-[node name="Plano" parent="bandeira/bandeira/Cilindro" parent_id_path=PackedInt32Array(1877518213, 1390529719) index="0" unique_id=1727381703][m
+[31m-surface_material_override/0 = SubResource("ShaderMaterial_getpj")[m
+[31m-[m
+ [node name="luz_time_jogador" type="DirectionalLight3D" parent="." unique_id=1145510669][m
+ transform = Transform3D(0.9739835, 0.18845166, 0.12586561, -0.027992915, -0.451105, 0.8920318, 0.22488348, -0.8723476, -0.43409348, 0, 10.092688, -22.133898)[m
+ [m
+[36m@@ -385,6 +359,7 @@[m [mscript = ExtResource("16_vchkt")[m
+ [node name="Control" parent="HUD" unique_id=1645668360 instance=ExtResource("17_txyw0")][m
+ [m
+ [node name="Placar" type="RichTextLabel" parent="HUD" unique_id=309594289][m
+[32m+[m[32mvisible = false[m
+ anchors_preset = 10[m
+ anchor_right = 1.0[m
+ offset_top = 12.0[m
+[36m@@ -561,4 +536,3 @@[m [mtransform = Transform3D(4.6025243, 0, 1.9536556, 0, 5, 0, -1.9536556, 0, 4.60252[m
+ transform = Transform3D(55, 0, 0, 0, 55, 0, 0, 0, 55, 4.70173, -0.23206615, -58.496284)[m
+ [m
+ [editable path="jogadores/jogador_principal"][m
+[31m-[editable path="bandeira/bandeira"][m
+[1mdiff --git a/scripts/menu_inicial.gd b/scripts/menu_inicial.gd[m
+[1mindex 983c6f5..c37265f 100644[m
+[1m--- a/scripts/menu_inicial.gd[m
+[1m+++ b/scripts/menu_inicial.gd[m
+[36m@@ -15,6 +15,7 @@[m [mfunc _ready() -> void:[m
+ 	if get_tree().root.has_meta("pular_menu_inicial") and bool(get_tree().root.get_meta("pular_menu_inicial")):[m
+ 		get_tree().root.remove_meta("pular_menu_inicial")[m
+ 		get_tree().paused = false[m
+[32m+[m		[32m_exibir_placar()[m
+ 		_fechar_menu()[m
+ 		return[m
+ [m
+[36m@@ -53,14 +54,18 @@[m [mfunc _conectar_botao_tutorial() -> void:[m
+ 		push_warning("Menu: botão de tutorial '%s' não encontrado." % nome_btn_tutorial)[m
+ [m
+ func _fechar_menu() -> void:[m
+[31m-	var pai := get_parent()[m
+[31m-	if pai is CanvasLayer:[m
+[31m-		pai.queue_free()[m
+[31m-	else:[m
+[31m-		queue_free()[m
+[32m+[m	[32mqueue_free()[m
+[32m+[m
+[32m+[m[32mfunc _exibir_placar() -> void:[m
+[32m+[m	[32mvar camada_hud := get_parent()[m
+[32m+[m	[32mif camada_hud is CanvasLayer:[m
+[32m+[m		[32mvar placar := camada_hud.get_node_or_null("Placar")[m
+[32m+[m		[32mif placar:[m
+[32m+[m			[32mplacar.visible = true[m
+ [m
+ func _on_btn_jogar_pressed() -> void:[m
+ 	get_tree().paused = false[m
+[32m+[m	[32m_exibir_placar()[m
+ 	# Se o jogador captura o mouse, descomente a linha abaixo:[m
+ 	# Input.mouse_mode = Input.MOUSE_MODE_CAPTURED[m
+ 	_fechar_menu()[m
