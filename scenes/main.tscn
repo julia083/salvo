@@ -12,11 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b18wr3btumfeh" path="res://scenes/animaçaoperson.tscn" id="10_c6pm6"]
 [ext_resource type="Script" uid="uid://bt2mitojrhaol" path="res://scripts/animaçaoperson.gd" id="11_5he1u"]
 [ext_resource type="Script" uid="uid://dp8g0bs3vfs8i" path="res://scripts/gerenciador_bandeiras.gd" id="12_5poiv"]
-<<<<<<< HEAD
 [ext_resource type="PackedScene" uid="uid://do4dx67ga55gq" path="res://modelsp/bandeira blender.glb" id="14_chjal"]
-=======
-[ext_resource type="PackedScene" uid="uid://ui3un44k443a" path="res://addons/flag/scene.gltf" id="13_2cjbq"]
->>>>>>> dab3869062e4bbeb6c9b7dc377e6ba7a63344f2f
 [ext_resource type="Script" uid="uid://q6mvw3bcaxv7" path="res://scripts/placar_bandeiras.gd" id="16_vchkt"]
 [ext_resource type="PackedScene" uid="uid://cpnhjxhq8hp3s" path="res://scenes/menu_inicial.tscn" id="17_txyw0"]
 [ext_resource type="PackedScene" uid="uid://dk723mxikrbui" path="res://OBJ/van.fbx" id="18_vc5cj"]
@@ -32,6 +28,9 @@
 [ext_resource type="PackedScene" uid="uid://dy45qdhsjyrvl" path="res://OBJ/CommonTree_1.fbx" id="28_1v6qk"]
 [ext_resource type="PackedScene" uid="uid://brrf6q8b6g6y8" path="res://OBJ/Bush_Large.fbx" id="29_augu2"]
 [ext_resource type="PackedScene" uid="uid://w3nkvtv53ann" path="res://OBJ/Cabin_shed.fbx" id="30_tm6hj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsfqu"]
+albedo_color = Color(0.21568628, 0.23921569, 0.019607844, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfeq3"]
 albedo_color = Color(1, 0.2901961, 0.19607843, 1)
@@ -159,6 +158,12 @@ sky = SubResource("Sky_8m7dx")
 
 [node name="chao" type="CSGCombiner3D" parent="." unique_id=1685047696]
 use_collision = true
+
+[node name="campo" type="CSGBox3D" parent="chao" unique_id=1078506123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045440674, -0.39728832, 0.16579247)
+visible = false
+size = Vector3(24, 1, 50)
+material = SubResource("StandardMaterial3D_xsfqu")
 
 [node name="linha" type="CSGBox3D" parent="chao" unique_id=874812197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32941794, 0)
@@ -365,12 +370,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.907792, 8.667031, -23.0137
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5220876, -5.3069286, 0)
 shape = SubResource("CapsuleShape3D_rob1n")
 
-<<<<<<< HEAD
 [node name="VisualBandeira" parent="bandeira/flag6" unique_id=1933588156 instance=ExtResource("14_chjal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5220876, -5.3069286, 0)
 
-=======
->>>>>>> dab3869062e4bbeb6c9b7dc377e6ba7a63344f2f
 [node name="luz_time_jogador" type="DirectionalLight3D" parent="." unique_id=1145510669]
 transform = Transform3D(0.9739835, 0.18845166, 0.12586561, -0.027992915, -0.451105, 0.8920318, 0.22488348, -0.8723476, -0.43409348, 0, 10.092688, -22.133898)
 
@@ -384,7 +386,6 @@ script = ExtResource("16_vchkt")
 [node name="Control" parent="HUD" unique_id=1645668360 instance=ExtResource("17_txyw0")]
 
 [node name="Placar" type="RichTextLabel" parent="HUD" unique_id=309594289]
-visible = false
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 12.0
