@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://f4qyebv5ax6j"]
+
+[ext_resource type="PackedScene" uid="uid://dy45qdhsjyrvl" path="res://OBJ/CommonTree_1.fbx" id="1_s20ux"]
+
+[node name="CommonTree_1" unique_id=2010925009 instance=ExtResource("1_s20ux")]
+
+[node name="CommonTree_1" parent="." index="0" unique_id=1736483697]
+transform = Transform3D(4, 0, 0, 0, 4, -6.516827e-07, 0, 6.516827e-07, 4, 0, 0, 0)

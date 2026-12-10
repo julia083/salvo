@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bdbvv688wybi5"]
+
+[ext_resource type="PackedScene" uid="uid://b683agua134rk" path="res://OBJ/Pine_5.fbx" id="1_lxf5q"]
+
+[node name="Pine_5" unique_id=1872747473 instance=ExtResource("1_lxf5q")]
+
+[node name="Pine_5" parent="." index="0" unique_id=466356314]
+transform = Transform3D(5, 0, 0, 0, 5, -8.1460337e-07, 0, 8.1460337e-07, 5, 0, 0, 0)
