@@ -3,7 +3,8 @@ extends "res://scripts/bot_busca_bandeira.gd"
 @export var distancia_resgate: float = 1.4
 @export var distancia_evasao_bots: float = 5.0
 @export var forca_evasao_bots: float = 1.3
-@onready var animator_jogador= $andando/AnimationPlayer
+@export var distancia_maxima_zona_toque: float = 1.5
+@onready var animator_jogador = $andando/AnimationPlayer
 
 var principal_ja_foi_congelado: bool = false
 
@@ -38,7 +39,6 @@ func _atualizar_animacao() -> void:
 			animator_jogador.play("Andar")
 	elif animator_jogador.is_playing():
 		animator_jogador.stop()
-	
 
 func _obter_principal() -> Node3D:
 	return get_tree().root.find_child("jogador_principal", true, false) as Node3D
@@ -129,18 +129,23 @@ func _direcao_com_evasao(destino: Vector3) -> Vector3:
 
 func _calcular_vetor_evasao_bots() -> Vector3:
 	var evasao := Vector3.ZERO
-	var componente_propria := get_node_or_null("Congelamento") as Congelamento
-	var zona_toque := componente_propria.distancia_toque + 0.5 if componente_propria else 1.7
+	var zona_toque: Area3D = get_node_or_null("ZonaToque") as Area3D
+	if is_instance_valid(zona_toque):
+		var dist := global_position.distance_to(zona_toque.global_position)
+		if dist <= distancia_maxima_zona_toque:
+			return Vector3.ZERO
+
 	for bot in get_tree().get_nodes_in_group("time_b"):
-		if not (bot is Node3D) or (bot.has_meta("congelado") and bool(bot.get_meta("congelado"))):
+		if not (bot is Node3D) or bot == self:
+			continue
+		if bot.has_meta("congelado") and bool(bot.get_meta("congelado")):
 			continue
 		var diferenca: Vector3 = global_position - bot.global_position
 		diferenca.y = 0.0
 		var distancia := diferenca.length()
-		if distancia <= zona_toque:
-			continue
 		if distancia > 0.01 and distancia < distancia_evasao_bots:
 			evasao += diferenca.normalized() * ((distancia_evasao_bots - distancia) / distancia_evasao_bots)
+
 	return evasao
 
 func _limitar_ao_lado_positivo(direcao: Vector3, delta: float) -> Vector3:
