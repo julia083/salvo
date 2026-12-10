@@ -128,7 +128,7 @@ func _patrulhar_eixo_x() -> void:
 
 func _atualizar_animacao() -> void:
 	if Vector2(velocity.x, velocity.z).length() > 0.1:
-		if animator_jogador1.current_animation != "mixamo_com" or not animator_jogador1.is_playing():
-			animator_jogador1.play("mixamo_com")
+		if animator_jogador1.current_animation != "Andar" or not animator_jogador1.is_playing():
+			animator_jogador1.play("Andar")
 	elif animator_jogador1.is_playing():
 		animator_jogador1.stop()

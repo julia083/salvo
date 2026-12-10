@@ -7,7 +7,7 @@ enum TimeEquipe { A, B }
 @export var cor_time_a: Color = Color(0.9, 0.1, 0.1)
 @export var cor_time_b: Color = Color(0.1, 0.3, 0.9)
 ## Nome do material do corpo, como aparece no Blender
-@export var nome_material_corpo: String = "Materiais"
+@export var nome_material_corpo: String = "Camiseta_Cor"
 
 func _ready():
 	var pai = get_parent()

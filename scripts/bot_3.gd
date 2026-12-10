@@ -83,7 +83,7 @@ func _patrulhar() -> void:
 
 func _atualizar_animacao() -> void:
 	if Vector2(velocity.x, velocity.z).length() > 0.1:
-		if animator.current_animation != "andando" or not animator.is_playing():
-			animator.play("andando")
+		if animator.current_animation != "Andar" or not animator.is_playing():
+			animator.play("Andar")
 	elif animator.is_playing():
 		animator.stop()

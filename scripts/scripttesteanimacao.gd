@@ -2,12 +2,16 @@ extends CharacterBody3D
 
 @export var velocidade: float = 3.5
 @export var gravidade: float = 9.8
-@export var nome_animacao_andar: String = "AnimationPlayer" # Preencha aqui ou no Inspetor com o nome exato da animação
+@export var nome_animacao_andar: String = "Andar"
 
 # Referência única ao nó AnimationPlayer filho deste CharacterBody3D
-@onready var anim_player: AnimationPlayer = $AnimationPlayer
+@onready var anim_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
 
 var alvo_atual: Node3D = null
+
+func _ready() -> void:
+	if anim_player == null:
+		anim_player = find_child("AnimationPlayer", true, false) as AnimationPlayer
 
 func _physics_process(delta):
 	# Aplica a gravidade se não estiver no chão
@@ -41,7 +45,7 @@ func _physics_process(delta):
 	atualizar_animacao()
 
 func atualizar_animacao():
-	if not anim_player or nome_animacao_andar == "":
+	if not anim_player or nome_animacao_andar == "" or not anim_player.has_animation(nome_animacao_andar):
 		return
 		
 	var velocidade_horizontal = Vector2(velocity.x, velocity.z).length()

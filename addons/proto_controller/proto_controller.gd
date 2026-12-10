@@ -118,14 +118,9 @@ func _physics_process(delta):
 		velocity.x = direcao.x * velocidade
 		velocity.z = direcao.z * velocidade
 		_girar_modelo_para_direcao(direcao, delta)
-		if is_instance_valid(animator_j_principal) and (animator_j_principal.current_animation != "andando" or not animator_j_principal.is_playing()):
-			animator_j_principal.play("andando")
 	else:
 		velocity.x = move_toward(velocity.x, 0, velocidade)
 		velocity.z = move_toward(velocity.z, 0, velocidade)
-		if is_instance_valid(animator_j_principal) and (animator_j_principal.current_animation != "parado" or not animator_j_principal.is_playing()):
-			animator_j_principal.play("parado")
-
 	# Aplica gravidade
 	if not is_on_floor():
 		velocity.y -= gravidade * delta
@@ -133,6 +128,21 @@ func _physics_process(delta):
 	# Executa o movimento
 	move_and_slide()
 	_atualizar_bandeira(z_anterior)
+	_atualizar_animacao()
+
+func _atualizar_animacao() -> void:
+	if not is_instance_valid(animator_j_principal):
+		return
+	var nome_animacao := ""
+	if is_instance_valid(bandeira_carregada):
+		nome_animacao = "Carregar Bandeira"
+	elif Vector2(velocity.x, velocity.z).length() > 0.1:
+		nome_animacao = "Andar"
+	if nome_animacao == "":
+		if animator_j_principal.is_playing():
+			animator_j_principal.stop()
+	elif animator_j_principal.current_animation != nome_animacao or not animator_j_principal.is_playing():
+		animator_j_principal.play(nome_animacao)
 
 func _atualizar_bandeira(z_anterior: float) -> void:
 	if is_instance_valid(bandeira_carregada):
@@ -146,7 +156,7 @@ func _atualizar_bandeira(z_anterior: float) -> void:
 			bandeira_carregada = null
 			return
 
-		bandeira_carregada.global_position = global_position + Vector3(0.0, altura_bandeira_carregada, 0.0) + offset_visual_bandeira
+		_atualizar_posicao_bandeira_na_mao()
 		return
 
 	# Usa o contato físico reportado pelo CharacterBody3D como captura principal.
@@ -187,6 +197,18 @@ func _pegar_bandeira(bandeira: Node3D) -> void:
 		# A bandeira acompanha visualmente o jogador, sem colidir com ele.
 		corpo_bandeira.collision_layer = 0
 		corpo_bandeira.collision_mask = 0
+	_atualizar_posicao_bandeira_na_mao()
+
+func _atualizar_posicao_bandeira_na_mao() -> void:
+	if not is_instance_valid(bandeira_carregada):
+		return
+	var esqueleto := find_child("Skeleton3D", true, false) as Skeleton3D
+	if esqueleto:
+		var indice_mao := esqueleto.find_bone("hand.R")
+		if indice_mao >= 0:
+			var pose_mao := esqueleto.get_bone_global_pose(indice_mao)
+			bandeira_carregada.global_position = esqueleto.to_global(pose_mao.origin) + offset_visual_bandeira
+			return
 	bandeira_carregada.global_position = global_position + Vector3(0.0, altura_bandeira_carregada, 0.0) + offset_visual_bandeira
 
 func _girar_modelo_para_direcao(direcao: Vector3, delta: float) -> void:

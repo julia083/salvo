@@ -185,6 +185,13 @@ func _pegar_bandeira(bandeira: Node3D) -> void:
 
 func _atualizar_posicao_bandeira() -> void:
 	if is_instance_valid(bandeira_carregada):
+		var esqueleto := find_child("Skeleton3D", true, false) as Skeleton3D
+		if esqueleto:
+			var indice_mao := esqueleto.find_bone("hand.R")
+			if indice_mao >= 0:
+				var pose_mao := esqueleto.get_bone_global_pose(indice_mao)
+				bandeira_carregada.global_position = esqueleto.to_global(pose_mao.origin) + offset_visual_bandeira
+				return
 		bandeira_carregada.global_position = global_position + Vector3(0.0, altura_bandeira_carregada, 0.0) + offset_visual_bandeira
 
 func _liberar_reserva(bandeira: Variant) -> void:

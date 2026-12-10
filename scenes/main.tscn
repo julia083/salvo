@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://l0kvk61jctum" path="res://scripts/jogador_aux_1.gd" id="1_fv21b"]
 [ext_resource type="Script" uid="uid://tuoleb80fbq7" path="res://scripts/equipe.gd" id="2_tel4y"]
-[ext_resource type="PackedScene" uid="uid://dwnoste46wosl" path="res://modelsp/andando.fbx" id="3_qkpxi"]
+[ext_resource type="PackedScene" path="res://scenes/visual_andando.tscn" id="3_qkpxi"]
 [ext_resource type="Script" uid="uid://dtokexgflllre" path="res://scripts/congelamento.gd" id="4_5q0nq"]
 [ext_resource type="Script" uid="uid://b0jfg1o6v61lm" path="res://scripts/jogador_aux_2.gd" id="5_dgi5k"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="6_j8jky"]
-[ext_resource type="PackedScene" uid="uid://dnoendc1ssl0p" path="res://modelsp/animaçaoperson.glb" id="7_kmb1v"]
+[ext_resource type="PackedScene" path="res://scenes/visual_animaçaoperson.tscn" id="7_kmb1v"]
 [ext_resource type="Script" uid="uid://c3i5g4db36ttd" path="res://scripts/bot_2.gd" id="8_fuf3a"]
 [ext_resource type="Script" uid="uid://wbk2px0jdhyr" path="res://scripts/bot_3.gd" id="9_pibwh"]
 [ext_resource type="PackedScene" uid="uid://b18wr3btumfeh" path="res://scenes/animaçaoperson.tscn" id="10_c6pm6"]
