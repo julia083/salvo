@@ -5,8 +5,12 @@ extends CharacterBody3D
 @onready var animator: AnimationPlayer = get_node_or_null("andando/AnimationPlayer") as AnimationPlayer
 
 func _ready() -> void:
-	if is_instance_valid(animator) and animator.has_animation("mixamo_com"):
-		animator.play("mixamo_com")
+	call_deferred("_aplicar_pose_inicial")
+
+func _aplicar_pose_inicial() -> void:
+	await get_tree().process_frame
+	if is_instance_valid(animator) and animator.has_animation("Andar"):
+		animator.play("Andar")
 		animator.pause()
 
 func _physics_process(delta: float) -> void:

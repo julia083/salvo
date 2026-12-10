@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://scripts/tutorial_controlador.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_proto"]
-[ext_resource type="PackedScene" uid="uid://dnoendc1ssl0p" path="res://modelsp/animaçaoperson.glb" id="3_anim"]
+[ext_resource type="PackedScene" path="res://scenes/visual_animaçaoperson.tscn" id="3_anim"]
 [ext_resource type="Script" uid="uid://tuoleb80fbq7" path="res://scripts/equipe.gd" id="4_eqp"]
 [ext_resource type="Script" uid="uid://dtokexgflllre" path="res://scripts/congelamento.gd" id="5_cong"]
-[ext_resource type="PackedScene" uid="uid://dwnoste46wosl" path="res://modelsp/andando.fbx" id="6_and"]
+[ext_resource type="PackedScene" path="res://scenes/visual_andando.tscn" id="6_and"]
 [ext_resource type="Script" path="res://scripts/npc_tutorial.gd" id="7_npc"]
 [ext_resource type="Script" uid="uid://dp8g0bs3vfs8i" path="res://scripts/gerenciador_bandeiras.gd" id="8_ger"]
-[ext_resource type="PackedScene" uid="uid://ui3un44k443a" path="res://addons/flag/scene.gltf" id="9_flag"]
+[ext_resource type="PackedScene" path="res://modelsp/bandeira blender.glb" id="9_flag"]
 [ext_resource type="PackedScene" uid="uid://dk723mxikrbui" path="res://OBJ/van.fbx" id="18_vc5cj"]
 [ext_resource type="Texture2D" uid="uid://dovu3tqyf0aic" path="res://demo/assets/textures/grass_07_baseColor_1k.png" id="19_nvyfr"]
 [ext_resource type="Texture2D" uid="uid://chghk5v42s5xk" path="res://demo/assets/textures/ground_08_basecolor_1k.png" id="20_ty1g6"]
@@ -24,10 +24,19 @@
 [ext_resource type="PackedScene" uid="uid://w3nkvtv53ann" path="res://OBJ/Cabin_shed.fbx" id="30_tm6hj"]
 [ext_resource type="Texture2D" uid="uid://g80pbqtklcws" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="31_nrm"]
 [ext_resource type="FontFile" uid="uid://dwh86n02idvyw" path="res://fonts/Graduate,Press_Start_2P/Graduate/Graduate-Regular.ttf" id="12_font"]
+[ext_resource type="Shader" path="res://main.gdshader" id="32_flag_shader"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_flag"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bandeira_vento_tutorial"]
+shader = ExtResource("32_flag_shader")
+shader_parameter/speed = 3.5
+shader_parameter/strength = 0.25
+shader_parameter/frequency = 4.0
+shader_parameter/pin_start = 0.0
+shader_parameter/pin_end = 0.3
 
 [sub_resource type="TorusMesh" id="TorusMesh_alvo"]
 inner_radius = 0.75
@@ -413,12 +422,20 @@ script = ExtResource("8_ger")
 
 [node name="BandeiraReserva" type="Node3D" parent="."]
 
-[node name="flag4" parent="BandeiraReserva" instance=ExtResource("9_flag")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.58, 7.15, -14)
+[node name="flag4" type="RigidBody3D" parent="BandeiraReserva" unique_id=1667190654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.58, 8.68, -14)
+freeze = true
+lock_rotation = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BandeiraReserva/flag4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.58, -4.2, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BandeiraReserva/flag4" unique_id=801127315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5839977, -5.4348273, -0.061431885)
 shape = SubResource("CapsuleShape3D_flag")
+
+[node name="VisualBandeira" parent="BandeiraReserva/flag4" unique_id=1667190655 instance=ExtResource("9_flag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5839977, -5.4348273, -0.061431885)
+
+[node name="Plano" parent="BandeiraReserva/flag4/VisualBandeira/Cilindro" parent_id_path=PackedInt32Array(1667190655, 1390529719) index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_bandeira_vento_tutorial")
 
 [node name="MarcadorAlvo" type="Node3D" parent="."]
 visible = false

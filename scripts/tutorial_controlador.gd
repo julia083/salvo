@@ -227,12 +227,15 @@ func _ativar_bandeira_treino() -> void:
 	if flag_treino.get_parent() == bandeira_reserva:
 		bandeira_reserva.remove_child(flag_treino)
 		gerenciador_bandeira.add_child(flag_treino)
-	flag_treino.position = Vector3(1.58, 7.15, -14.0)
+	flag_treino.position = Vector3(1.58, 8.68, -14.0)
 	flag_treino.visible = true
 	if flag_treino is RigidBody3D:
 		var corpo := flag_treino as RigidBody3D
 		corpo.freeze = true
 		corpo.lock_rotation = true
+		corpo.linear_velocity = Vector3.ZERO
+		corpo.angular_velocity = Vector3.ZERO
+		corpo.rotation = Vector3.ZERO
 
 func _manter_adversario_inofensivo() -> void:
 	var comp := _obter_congelamento(adversario_treino)
