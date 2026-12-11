@@ -102,12 +102,42 @@ func _parar_movimento() -> void:
 	velocity.z = move_toward(velocity.z, 0.0, velocidade)
 
 func _patrulhar_sem_bandeira() -> void:
-	if global_position.x >= 10.5:
-		direcao_patrulha = -1.0
-	elif global_position.x <= -10.5:
-		direcao_patrulha = 1.0
-	velocity.x = direcao_patrulha * velocidade
-	velocity.z = 0.0
+	# Mantém o comportamento da IA auxiliar dos jogadores, que também herda
+	# deste controlador, e deixa os bots azuis caçarem os jogadores ativos.
+	if not is_in_group("time_b"):
+		if global_position.x >= 10.5:
+			direcao_patrulha = -1.0
+		elif global_position.x <= -10.5:
+			direcao_patrulha = 1.0
+		velocity.x = direcao_patrulha * velocidade
+		velocity.z = 0.0
+		return
+
+	# Depois que as bandeiras disponíveis acabam, continua participando da partida
+	# perseguindo um adversário ativo em vez de patrulhar indefinidamente no eixo X.
+	var alvo_mais_proximo: Node3D = null
+	var menor_distancia := INF
+	for personagem in get_tree().get_nodes_in_group("time_a"):
+		if not (personagem is Node3D) or personagem == self:
+			continue
+		var oponente := personagem as Node3D
+		var congelamento := oponente.get_node_or_null("Congelamento") as Congelamento
+		if not congelamento or congelamento.esta_congelado:
+			continue
+		var distancia := global_position.distance_squared_to(oponente.global_position)
+		if distancia < menor_distancia:
+			menor_distancia = distancia
+			alvo_mais_proximo = oponente
+
+	if is_instance_valid(alvo_mais_proximo):
+		_mover_para(alvo_mais_proximo.global_position)
+	else:
+		if global_position.x >= 10.5:
+			direcao_patrulha = -1.0
+		elif global_position.x <= -10.5:
+			direcao_patrulha = 1.0
+		velocity.x = direcao_patrulha * velocidade
+		velocity.z = 0.0
 
 func _registrar_entrega(bandeira: Node3D) -> void:
 	var gerenciador := bandeira.get_parent()

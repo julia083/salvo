@@ -384,6 +384,8 @@ script = ExtResource("5_cong")
 [node name="aliado_treino" type="CharacterBody3D" parent="jogadores"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 8)
 script = ExtResource("7_npc")
+collision_layer = 2
+collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="jogadores/aliado_treino"]
 shape = SubResource("CapsuleShape3D_npc")
@@ -402,6 +404,8 @@ script = ExtResource("5_cong")
 [node name="adversario_treino" type="CharacterBody3D" parent="bots"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 1.5, -5)
 script = ExtResource("7_npc")
+collision_layer = 2
+collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="bots/adversario_treino"]
 shape = SubResource("CapsuleShape3D_npc")

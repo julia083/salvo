@@ -45,8 +45,6 @@ func _resgatar_aliado(aliado: Node3D, delta: float) -> void:
 	var direcao := aliado.global_position - global_position
 	direcao.y = 0.0
 	if direcao.length() <= distancia_resgate:
-		velocity.x = 0.0
-		velocity.z = 0.0
 		var componente := aliado.get_node_or_null("Congelamento") as Congelamento
 		if componente:
 			componente.descongelar()

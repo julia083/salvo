@@ -117,7 +117,10 @@ func _atualizar_animacao() -> void:
 	if not is_instance_valid(animator_j_principal):
 		return
 	var nome_animacao := ""
-	if Vector2(velocity.x, velocity.z).length() > 0.1:
+	var bandeira_carregada = get_meta("bandeira_carregada") if has_meta("bandeira_carregada") else null
+	if is_instance_valid(bandeira_carregada):
+		nome_animacao = "Carregar Bandeira"
+	elif Vector2(velocity.x, velocity.z).length() > 0.1:
 		nome_animacao = "Andar"
 	if nome_animacao == "":
 		if animator_j_principal.is_playing():

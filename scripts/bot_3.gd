@@ -59,8 +59,6 @@ func _ir_ou_resgatar(alvo: Node3D, resgatar: bool) -> void:
 	direcao.y = 0.0
 	var distancia := direcao.length()
 	if resgatar and distancia <= distancia_resgate:
-		velocity.x = 0.0
-		velocity.z = 0.0
 		var componente := alvo.get_node_or_null("Congelamento") as Congelamento
 		if componente:
 			componente.descongelar()

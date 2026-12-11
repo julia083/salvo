@@ -61,8 +61,6 @@ func _resgatar_aliado(aliado: Node3D) -> void:
 	direcao.y = 0.0
 	var distancia := direcao.length()
 	if distancia <= distancia_resgate:
-		velocity.x = 0.0
-		velocity.z = 0.0
 		var componente := aliado.get_node_or_null("Congelamento") as Congelamento
 		if componente:
 			componente.descongelar()
@@ -104,10 +102,6 @@ func _perseguir_oponente(oponente: Node3D) -> void:
 		var componente := oponente.get_node_or_null("Congelamento") as Congelamento
 		if componente and not componente.esta_congelado:
 			componente.congelar()
-		if componente and componente.esta_congelado:
-			velocity.x = 0.0
-			velocity.z = 0.0
-			return
 
 	if distancia > 0.01:
 		direcao = direcao.normalized()

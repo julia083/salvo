@@ -34,11 +34,18 @@ func _physics_process(delta: float) -> void:
 	_atualizar_animacao()
 
 func _atualizar_animacao() -> void:
-	if Vector2(velocity.x, velocity.z).length() > 0.1:
-		if animator_jogador.current_animation != "Andar" or not animator_jogador.is_playing():
-			animator_jogador.play("Andar")
-	elif animator_jogador.is_playing():
-		animator_jogador.stop()
+	if not is_instance_valid(animator_jogador):
+		return
+	var nome_animacao := ""
+	if is_instance_valid(bandeira_carregada):
+		nome_animacao = "Carregar Bandeira"
+	elif Vector2(velocity.x, velocity.z).length() > 0.1:
+		nome_animacao = "Andar"
+	if nome_animacao == "":
+		if animator_jogador.is_playing():
+			animator_jogador.stop()
+	elif animator_jogador.current_animation != nome_animacao or not animator_jogador.is_playing():
+		animator_jogador.play(nome_animacao)
 
 func _obter_principal() -> Node3D:
 	return get_tree().root.find_child("jogador_principal", true, false) as Node3D
@@ -62,8 +69,6 @@ func _resgatar_aliado(aliado: Node3D, delta: float) -> void:
 	var diferenca := aliado.global_position - global_position
 	diferenca.y = 0.0
 	if diferenca.length() <= distancia_resgate:
-		velocity.x = 0.0
-		velocity.z = 0.0
 		var componente := _componente_congelamento(aliado)
 		if componente:
 			componente.descongelar()
