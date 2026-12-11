@@ -118,13 +118,13 @@ func _iniciar_etapa(nova_etapa: Etapa) -> void:
 		Etapa.CONGELAR:
 			label_etapa.text = "ETAPA 3 DE 4"
 			label_titulo.text = "Congelar Adversário"
-			label_regra.text = "Aproxime-se de um oponente e aperte [b]ESPAÇO[/b] para congelá-lo e fazê-lo soltar a bandeira (recarga de [b]5s[/b]).\nChegue perto do adversário azul marcado e aperte [b]ESPAÇO[/b]."
-			label_checklist.text = "[color=#ffd966]• Aproxime-se do adversário azul e aperte ESPAÇO para congelá-lo.[/color]"
+			label_regra.text = "Você só pode congelar um adversário quando ele estiver no [b]seu território[/b] (lado vermelho, recarga de [b]5s[/b]).\nChegue perto do adversário azul que invadiu o seu campo e aperte [b]ESPAÇO[/b] para congelá-lo."
+			label_checklist.text = "[color=#ffd966]• Aproxime-se do adversário azul no seu território e aperte ESPAÇO para congelá-lo.[/color]"
 
 			_resetar_recarga_interacao()
-			_ativar_ator(adversario_treino, Vector3(4.0, 1.5, -5.0))
+			_ativar_ator(adversario_treino, Vector3(4.0, 1.5, 4.5))
 			_manter_adversario_inofensivo()
-			_posicionar_marcador(Vector3(4.0, 0.22, -5.0))
+			_posicionar_marcador(Vector3(4.0, 0.22, 4.5))
 
 		Etapa.BANDEIRA:
 			bandeira_pega_uma_vez = false

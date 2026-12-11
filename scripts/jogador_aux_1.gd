@@ -99,10 +99,10 @@ func _perseguir_oponente(oponente: Node3D) -> void:
 	var direcao := oponente.global_position - global_position
 	direcao.y = 0.0
 	var distancia := direcao.length()
-	if distancia <= distancia_interacao:
+	if global_position.z >= 0.0 and oponente.global_position.z >= 0.0 and distancia <= distancia_interacao:
 		var componente := oponente.get_node_or_null("Congelamento") as Congelamento
 		if componente and not componente.esta_congelado:
-			_executar_acao_antes("Toque", Callable(self, "_finalizar_congelamento").bind(componente))
+			_executar_acao_antes("Toque", Callable(self, "_finalizar_congelamento").bind(oponente, componente))
 
 	if distancia > 0.01:
 		direcao = direcao.normalized()
@@ -147,8 +147,10 @@ func _finalizar_resgate(componente: Congelamento) -> void:
 	if is_instance_valid(componente):
 		componente.descongelar()
 
-func _finalizar_congelamento(componente: Congelamento) -> void:
-	if is_instance_valid(componente):
+func _finalizar_congelamento(oponente: Node3D, componente: Congelamento) -> void:
+	if not is_instance_valid(oponente) or not is_instance_valid(componente):
+		return
+	if global_position.z >= 0.0 and oponente.global_position.z >= 0.0:
 		componente.congelar()
 
 func _tocar_animacao_acao(nome: String) -> void:

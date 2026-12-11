@@ -49,6 +49,8 @@ func _encontrar_alvo(grupo: String, procurar_congelado: bool) -> Node3D:
 		var componente := personagem.get_node_or_null("Congelamento") as Congelamento
 		if not componente or componente.esta_congelado != procurar_congelado:
 			continue
+		if not procurar_congelado and personagem.global_position.z > 0.0:
+			continue
 		var distancia := global_position.distance_squared_to(personagem.global_position)
 		if distancia < menor_distancia:
 			menor_distancia = distancia

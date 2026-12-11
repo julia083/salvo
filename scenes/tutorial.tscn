@@ -413,7 +413,7 @@ script = ExtResource("5_cong")
 [node name="bots" type="Node3D" parent="."]
 
 [node name="adversario_treino" type="CharacterBody3D" parent="bots"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 1.5, -5)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 1.5, 4.5)
 script = ExtResource("7_npc")
 collision_layer = 2
 collision_mask = 1
@@ -609,7 +609,7 @@ text = "[b]Resumo das Regras Oficiais de Salvo![/b]
 
 • [b]Objetivo:[/b] Atravesse a linha vermelha, aperte [b]ESPAÇO[/b] perto da bandeira azul para pegá-la e volte para o lado vermelho. Vence o primeiro time a marcar [b]3 pontos[/b].
 • [b]Soltar Bandeira:[/b] No campo azul, aperte [b]ESPAÇO[/b] novamente se precisar soltar a bandeira no chão.
-• [b]Congelar e Salvar:[/b] Aproxime-se e aperte [b]ESPAÇO[/b] para congelar um adversário (recarga de [b]5s[/b]) ou descongelar um aliado imediatamente.
+• [b]Congelar e Salvar:[/b] Você só pode congelar adversários que estiverem no [b]seu território[/b] (aperte [b]ESPAÇO[/b], recarga de [b]5s[/b]). Para descongelar um aliado, aperte [b]ESPAÇO[/b] em qualquer lugar.
 • [b]Controles:[/b] Clique para travar a câmera no mouse, mova com [b]W A S D[/b] (ou setas), interaja com [b]ESPAÇO[/b] e use [b]ESC[/b] para liberar o cursor."
 fit_content = true
 scroll_active = false

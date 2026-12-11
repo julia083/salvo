@@ -281,6 +281,8 @@ func _tentar_congelar_inimigo() -> bool:
 	var meu_time := _obter_time_no(_personagem)
 	if meu_time == "":
 		return false
+	if not _no_esta_no_proprio_territorio(_personagem, meu_time):
+		return false
 
 	var alvo: Node3D = null
 	var menor_dist := distancia_interagir
@@ -290,6 +292,8 @@ func _tentar_congelar_inimigo() -> bool:
 				continue
 			var candidato := no as Node3D
 			if _obter_time_no(candidato) == meu_time:
+				continue
+			if not _no_esta_no_proprio_territorio(candidato, meu_time):
 				continue
 			var congelamento_candidato := _obter_componente_congelamento(candidato) as Congelamento
 			var candidato_congelado := bool(candidato.get_meta("congelado")) if candidato.has_meta("congelado") else false
@@ -345,10 +349,24 @@ func _finalizar_descongelamento(alvo: Node3D, cong_alvo: Congelamento) -> void:
 		alvo.set_meta("congelado", false)
 
 func _finalizar_congelamento(alvo: Node3D, cong_alvo: Congelamento) -> void:
+	if not is_instance_valid(_personagem) or not is_instance_valid(alvo):
+		return
+	var meu_time := _obter_time_no(_personagem)
+	if meu_time == "" or not _no_esta_no_proprio_territorio(_personagem, meu_time) or not _no_esta_no_proprio_territorio(alvo, meu_time):
+		return
 	if is_instance_valid(cong_alvo):
 		cong_alvo.congelar()
-	elif is_instance_valid(alvo):
+	else:
 		alvo.set_meta("congelado", true)
+
+func _no_esta_no_proprio_territorio(no: Node3D, meu_time: String) -> bool:
+	if not is_instance_valid(no):
+		return false
+	if meu_time == "time_a":
+		return no.global_position.z >= 0.0
+	if meu_time == "time_b":
+		return no.global_position.z <= 0.0
+	return false
 
 func _tocar_animacao_acao(nome: String) -> void:
 	if not is_instance_valid(_personagem):
