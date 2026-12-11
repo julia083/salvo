@@ -43,12 +43,14 @@ func _instalar_animacoes() -> void:
 		"Pegar Bandeira": "Pegar Bandeira",
 		"Toque": "Toque",
 	}
+	var lista_banco := animator_banco.get_animation_list()
 	for nome_origem in clipes:
-		if not animator_banco.has_animation(nome_origem):
+		var nome_resolvido := _resolver_nome_animacao(animator_banco, lista_banco, nome_origem, clipes[nome_origem])
+		if nome_resolvido == "":
 			push_error("A animação '%s' não existe no arquivo novo." % nome_origem)
 			continue
 
-		var animacao := animator_banco.get_animation(nome_origem).duplicate(true) as Animation
+		var animacao := animator_banco.get_animation(nome_resolvido).duplicate(true) as Animation
 		if nome_origem in ["Andar", "Carregar Bandeira.001", "Parado"]:
 			animacao.loop_mode = Animation.LOOP_LINEAR
 		else:
@@ -66,3 +68,18 @@ func _instalar_animacoes() -> void:
 	if animator.has_animation("Parado") and not animator.is_playing():
 		animator.play("Parado")
 	banco.free()
+
+func _resolver_nome_animacao(animator_banco: AnimationPlayer, lista_banco: PackedStringArray, nome_origem: String, nome_destino: String) -> String:
+	var candidatos := [
+		nome_origem,
+		nome_origem.replace(".", "_"),
+		nome_destino,
+	]
+	for candidato in candidatos:
+		if animator_banco.has_animation(candidato):
+			return candidato
+	var base := nome_destino.to_lower()
+	for existente in lista_banco:
+		if String(existente).to_lower().begins_with(base):
+			return String(existente)
+	return ""

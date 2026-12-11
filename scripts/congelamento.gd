@@ -6,7 +6,6 @@ signal descongelado(personagem: Node3D)
 
 @export var imunidade_pos_descongelar: float = 1.0
 @export var cor_congelado: Color = Color(0.35, 0.85, 1.0, 1.0)
-@export var cor_gelo_aura: Color = Color(0.55, 0.9, 1.0, 0.35)
 
 var esta_congelado: bool = false
 var tempo_restante_recarga: float = 0.0
@@ -14,7 +13,6 @@ var tempo_imunidade: float = 0.0
 var _pai: Node3D = null
 var _materiais_originais: Dictionary = {}
 var _material_congelado: StandardMaterial3D = null
-var _gelo_visual: MeshInstance3D = null
 
 func _ready() -> void:
 	_pai = get_parent() as Node3D
@@ -73,41 +71,14 @@ func _preparar_visual_gelo() -> void:
 	_material_congelado.emission = Color(0.25, 0.7, 0.95)
 	_material_congelado.emission_energy_multiplier = 0.45
 
-	var mat_aura := StandardMaterial3D.new()
-	mat_aura.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat_aura.albedo_color = cor_gelo_aura
-	mat_aura.roughness = 0.08
-	mat_aura.emission_enabled = true
-	mat_aura.emission = Color(0.45, 0.85, 1.0)
-	mat_aura.emission_energy_multiplier = 0.35
-
-	var capsula := CapsuleMesh.new()
-	capsula.radius = 0.62
-	capsula.height = 2.05
-
-	_gelo_visual = MeshInstance3D.new()
-	_gelo_visual.name = "GeloVisual"
-	_gelo_visual.mesh = capsula
-	_gelo_visual.material_override = mat_aura
-	_gelo_visual.visible = false
-
-	var colisor := _pai.find_child("CollisionShape3D", false, false) as Node3D
-	if colisor:
-		_gelo_visual.position = colisor.position
-	else:
-		_gelo_visual.position = Vector3(0.0, 0.9, 0.0)
-	_pai.add_child(_gelo_visual)
-
 func _aplicar_visual_congelado(congelar_visual: bool) -> void:
 	if not is_instance_valid(_pai):
 		return
-	if is_instance_valid(_gelo_visual):
-		_gelo_visual.visible = congelar_visual
 
 	if congelar_visual:
 		_materiais_originais.clear()
 		for malha in _pai.find_children("*", "MeshInstance3D", true, false):
-			if malha == _gelo_visual or not (malha is MeshInstance3D):
+			if not (malha is MeshInstance3D):
 				continue
 			var m := malha as MeshInstance3D
 			var salvos: Array = []
@@ -118,7 +89,7 @@ func _aplicar_visual_congelado(congelar_visual: bool) -> void:
 		return
 
 	for malha in _pai.find_children("*", "MeshInstance3D", true, false):
-		if malha == _gelo_visual or not (malha is MeshInstance3D):
+		if not (malha is MeshInstance3D):
 			continue
 		var m := malha as MeshInstance3D
 		var id := m.get_instance_id()

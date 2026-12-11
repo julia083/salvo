@@ -25,10 +25,14 @@
 [ext_resource type="Texture2D" uid="uid://g80pbqtklcws" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="31_nrm"]
 [ext_resource type="FontFile" uid="uid://dwh86n02idvyw" path="res://fonts/Graduate,Press_Start_2P/Graduate/Graduate-Regular.ttf" id="12_font"]
 [ext_resource type="Shader" path="res://main.gdshader" id="32_flag_shader"]
+[ext_resource type="Script" uid="uid://bs71td0agkm8y" path="res://scenes/area_interacao.gd" id="33_area"]
+[ext_resource type="AudioStream" uid="uid://dypxbb8gvm557" path="res://sounds/AudioAmbiencia.wav" id="34_dgi5k"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_flag"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_area_interacao"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bandeira_vento_tutorial"]
 shader = ExtResource("32_flag_shader")
@@ -381,6 +385,13 @@ script = ExtResource("4_eqp")
 [node name="Congelamento" type="Node" parent="jogadores/jogador_principal"]
 script = ExtResource("5_cong")
 
+[node name="AreaInteracao" type="Area3D" parent="jogadores/jogador_principal"]
+script = ExtResource("33_area")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="jogadores/jogador_principal/AreaInteracao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94939923, 0)
+shape = SubResource("CapsuleShape3D_area_interacao")
+
 [node name="aliado_treino" type="CharacterBody3D" parent="jogadores"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 8)
 script = ExtResource("7_npc")
@@ -455,8 +466,8 @@ process_mode = 3
 anchors_preset = 0
 offset_left = 24.0
 offset_top = 24.0
-offset_right = 570.0
-offset_bottom = 265.0
+offset_right = 590.0
+offset_bottom = 290.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_painel_guia")
 
@@ -537,7 +548,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
 offset_top = -64.0
-offset_right = 640.0
+offset_right = 780.0
 offset_bottom = -20.0
 grow_vertical = 0
 mouse_filter = 2
@@ -555,7 +566,7 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
 theme_override_font_sizes/font_size = 14
-text = "Controles: Clique na tela para câmera  |  WASD / Setas: mover  |  ESC: liberar mouse"
+text = "Controles: Clique para câmera  |  WASD / Setas: mover  |  ESPAÇO: interagir (pegar/soltar/congelar)  |  ESC: liberar mouse"
 
 [node name="PainelConclusao" type="PanelContainer" parent="HUDTutorial"]
 visible = false
@@ -564,10 +575,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -330.0
-offset_top = -210.0
-offset_right = 330.0
-offset_bottom = 210.0
+offset_left = -350.0
+offset_top = -230.0
+offset_right = 350.0
+offset_bottom = 230.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_painel_conclusao")
@@ -596,10 +607,10 @@ layout_mode = 2
 bbcode_enabled = true
 text = "[b]Resumo das Regras Oficiais de Salvo![/b]
 
-• [b]Objetivo:[/b] Atravesse a linha vermelha, pegue as bandeiras do time azul e traga-as para o lado vermelho. Vence o primeiro time a marcar [b]3 pontos[/b].
-• [b]Congelar Adversário:[/b] Encoste em um oponente para congelá-lo e fazê-lo soltar a bandeira (recarga de [b]5 segundos[/b]).
-• [b]Salvar Aliado:[/b] Encoste em qualquer aliado congelado para descongelá-lo imediatamente, sem recarga.
-• [b]Controles:[/b] Clique para travar a câmera no mouse, mova com [b]W A S D[/b] (ou setas) e use [b]ESC[/b] para liberar o cursor."
+• [b]Objetivo:[/b] Atravesse a linha vermelha, aperte [b]ESPAÇO[/b] perto da bandeira azul para pegá-la e volte para o lado vermelho. Vence o primeiro time a marcar [b]3 pontos[/b].
+• [b]Soltar Bandeira:[/b] No campo azul, aperte [b]ESPAÇO[/b] novamente se precisar soltar a bandeira no chão.
+• [b]Congelar e Salvar:[/b] Aproxime-se e aperte [b]ESPAÇO[/b] para congelar um adversário (recarga de [b]5s[/b]) ou descongelar um aliado imediatamente.
+• [b]Controles:[/b] Clique para travar a câmera no mouse, mova com [b]W A S D[/b] (ou setas), interaja com [b]ESPAÇO[/b] e use [b]ESC[/b] para liberar o cursor."
 fit_content = true
 scroll_active = false
 
@@ -637,5 +648,10 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_amarelo")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_amarelo_hover")
 text = "Voltar ao Menu"
+
+[node name="ambiencia" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("34_dgi5k")
+volume_db = -4.086
+autoplay = true
 
 [editable path="jogadores/jogador_principal"]

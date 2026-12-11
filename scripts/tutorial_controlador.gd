@@ -40,6 +40,8 @@ var rotacao_camera_acumulada: float = 0.0
 var posicao_anterior_jogador: Vector3 = Vector3.ZERO
 var rotacao_anterior_cabeca: Vector2 = Vector2.ZERO
 var tempo_congelado_jogador: float = 0.0
+var bandeira_pega_uma_vez: bool = false
+var bandeira_solta_testada: bool = false
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -106,8 +108,8 @@ func _iniciar_etapa(nova_etapa: Etapa) -> void:
 		Etapa.DESCONGELAR:
 			label_etapa.text = "ETAPA 2 DE 4"
 			label_titulo.text = "Descongelar Aliado"
-			label_regra.text = "Quando um aliado é congelado por um adversário, ele fica azul e imóvel.\nAproxime-se do aliado vermelho destacado no seu campo para [b]descongelá-lo[/b] na hora."
-			label_checklist.text = "[color=#ffd966]• Encoste no aliado vermelho congelado para salvá-lo.[/color]"
+			label_regra.text = "Quando um aliado é congelado por um adversário, ele fica azul e imóvel.\nAproxime-se do aliado vermelho destacado e aperte [b]ESPAÇO[/b] para [b]descongelá-lo[/b]."
+			label_checklist.text = "[color=#ffd966]• Aproxime-se do aliado vermelho congelado e aperte ESPAÇO para salvá-lo.[/color]"
 
 			_ativar_ator(aliado_treino, Vector3(-4.0, 1.5, 8.0))
 			call_deferred("_congelar_aliado_treino")
@@ -116,20 +118,23 @@ func _iniciar_etapa(nova_etapa: Etapa) -> void:
 		Etapa.CONGELAR:
 			label_etapa.text = "ETAPA 3 DE 4"
 			label_titulo.text = "Congelar Adversário"
-			label_regra.text = "Encostar em um jogador azul congela-o e faz com que solte qualquer bandeira (recarga de [b]5s[/b]).\nChegue perto do adversário azul marcado para [b]congelá-lo[/b]."
-			label_checklist.text = "[color=#ffd966]• Aproxime-se do adversário azul para congelá-lo.[/color]"
+			label_regra.text = "Aproxime-se de um oponente e aperte [b]ESPAÇO[/b] para congelá-lo e fazê-lo soltar a bandeira (recarga de [b]5s[/b]).\nChegue perto do adversário azul marcado e aperte [b]ESPAÇO[/b]."
+			label_checklist.text = "[color=#ffd966]• Aproxime-se do adversário azul e aperte ESPAÇO para congelá-lo.[/color]"
 
+			_resetar_recarga_interacao()
 			_ativar_ator(adversario_treino, Vector3(4.0, 1.5, -5.0))
 			_manter_adversario_inofensivo()
 			_posicionar_marcador(Vector3(4.0, 0.22, -5.0))
 
 		Etapa.BANDEIRA:
+			bandeira_pega_uma_vez = false
+			bandeira_solta_testada = false
 			label_etapa.text = "ETAPA 4 DE 4"
-			label_titulo.text = "Capturar Bandeira Inimiga"
-			label_regra.text = "Para pontuar, atravesse a linha vermelha, pegue a bandeira azul e traga-a de volta ao lado vermelho.\nNa partida oficial, o primeiro time com [b]3 bandeiras[/b] vence!"
+			label_titulo.text = "Pegar e Soltar Bandeira"
+			label_regra.text = "Atravesse a linha vermelha, aperte [b]ESPAÇO[/b] perto da bandeira azul, teste soltá-la apertando [b]ESPAÇO[/b] no campo azul e traga-a ao lado vermelho.\nNa partida oficial, o primeiro time com [b]3 bandeiras[/b] vence!"
 			_ativar_bandeira_treino()
-			_posicionar_marcador(Vector3(0.0, 0.22, -14.0))
-			label_checklist.text = "[color=#ffd966]• Atravesse a linha vermelha e pegue a bandeira azul.[/color]"
+			_posicionar_marcador(_obter_posicao_chao_bandeira())
+			label_checklist.text = "[color=#ffd966]• Atravesse a linha vermelha, chegue perto da bandeira azul e aperte ESPAÇO para pegá-la.[/color]"
 
 		Etapa.CONCLUIDO:
 			marcador_alvo.visible = false
@@ -178,10 +183,37 @@ func _atualizar_etapa_congelar() -> void:
 func _atualizar_etapa_bandeira() -> void:
 	if not is_instance_valid(jogador):
 		return
-	var carregando = jogador.get("bandeira_carregada")
+
+	var carregando := _obter_bandeira_carregada()
+	var bandeira_capturada := not is_instance_valid(flag_treino) or (flag_treino.has_meta("capturada") and bool(flag_treino.get_meta("capturada")))
+
+	if not bandeira_pega_uma_vez:
+		if is_instance_valid(carregando):
+			bandeira_pega_uma_vez = true
+		else:
+			_posicionar_marcador(_obter_posicao_chao_bandeira())
+			return
+
+	if not bandeira_solta_testada:
+		if is_instance_valid(carregando):
+			marcador_alvo.visible = false
+			label_status.text = "EM ANDAMENTO"
+			label_status.add_theme_color_override("font_color", Color(1.0, 0.88, 0.35, 1.0))
+			label_checklist.text = "[color=#7dff9c][OK] Bandeira pega com ESPAÇO![/color]\n[color=#ffd966]• Ainda no campo azul, aperte ESPAÇO para soltar a bandeira (antes de cruzar a linha).[/color]"
+			return
+		elif not bandeira_capturada:
+			bandeira_solta_testada = true
+
 	if is_instance_valid(carregando):
+		label_status.text = "EM ANDAMENTO"
+		label_status.add_theme_color_override("font_color", Color(1.0, 0.88, 0.35, 1.0))
 		_posicionar_marcador(Vector3(0.0, 0.22, 2.0))
-		label_checklist.text = "[color=#7dff9c][OK] Bandeira pega![/color]\n[color=#ffd966]• Agora volte cruzando a linha vermelha central para pontuar![/color]"
+		label_checklist.text = "[color=#7dff9c][OK] Bandeira solta com ESPAÇO![/color]\n[color=#7dff9c][OK] Bandeira retomada![/color]\n[color=#ffd966]• Agora volte cruzando a linha vermelha central para pontuar![/color]"
+	elif not bandeira_capturada:
+		label_status.text = "BANDEIRA SOLTA"
+		label_status.add_theme_color_override("font_color", Color(1.0, 0.72, 0.25, 1.0))
+		_posicionar_marcador(_obter_posicao_chao_bandeira())
+		label_checklist.text = "[color=#7dff9c][OK] Bandeira solta com ESPAÇO![/color]\n[color=#ffae42]• AVISO: Você soltou a bandeira! Vá até o marcador e aperte ESPAÇO para pegá-la novamente.[/color]"
 
 func _on_placar_atualizado(pontuacao_vermelha: int, _pontuacao_azul: int) -> void:
 	if etapa_atual == Etapa.BANDEIRA and not em_transicao and pontuacao_vermelha >= 1:
@@ -240,7 +272,6 @@ func _ativar_bandeira_treino() -> void:
 func _manter_adversario_inofensivo() -> void:
 	var comp := _obter_congelamento(adversario_treino)
 	if comp:
-		comp.tempo_recarga_congelar = 999.0
 		comp.tempo_restante_recarga = 999.0
 
 func _garantir_seguranca_jogador(delta: float) -> void:
@@ -261,6 +292,32 @@ func _obter_congelamento(no: Node) -> Congelamento:
 	if not is_instance_valid(no):
 		return null
 	return no.get_node_or_null("Congelamento") as Congelamento
+
+func _obter_bandeira_carregada() -> Node3D:
+	if not is_instance_valid(jogador):
+		return null
+	if jogador.has_meta("bandeira_carregada"):
+		var meta_b = jogador.get_meta("bandeira_carregada")
+		if is_instance_valid(meta_b) and meta_b is Node3D:
+			return meta_b as Node3D
+	var prop_b = jogador.get("bandeira_carregada")
+	if is_instance_valid(prop_b) and prop_b is Node3D:
+		return prop_b as Node3D
+	return null
+
+func _obter_posicao_chao_bandeira() -> Vector3:
+	if not is_instance_valid(flag_treino):
+		return Vector3(0.0, 0.22, -14.0)
+	var colisor := flag_treino.find_child("CollisionShape3D", false, false) as Node3D
+	var pos := colisor.global_position if is_instance_valid(colisor) else flag_treino.global_position
+	return Vector3(pos.x, 0.22, pos.z)
+
+func _resetar_recarga_interacao() -> void:
+	if not is_instance_valid(jogador):
+		return
+	var area := jogador.get_node_or_null("AreaInteracao")
+	if area and area.get("_tempo_restante_recarga") != null:
+		area.set("_tempo_restante_recarga", 0.0)
 
 func _posicionar_marcador(posicao: Vector3) -> void:
 	marcador_alvo.position = posicao
