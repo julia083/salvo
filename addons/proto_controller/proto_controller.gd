@@ -116,16 +116,15 @@ func _physics_process(delta):
 func _atualizar_animacao() -> void:
 	if not is_instance_valid(animator_j_principal):
 		return
-	var nome_animacao := ""
+	if animator_j_principal.current_animation in ["Pegar Bandeira", "Toque"] and animator_j_principal.is_playing():
+		return
+	var nome_animacao := "Parado"
 	var bandeira_carregada = get_meta("bandeira_carregada") if has_meta("bandeira_carregada") else null
 	if is_instance_valid(bandeira_carregada):
 		nome_animacao = "Carregar Bandeira"
 	elif Vector2(velocity.x, velocity.z).length() > 0.1:
 		nome_animacao = "Andar"
-	if nome_animacao == "":
-		if animator_j_principal.is_playing():
-			animator_j_principal.stop()
-	elif animator_j_principal.current_animation != nome_animacao or not animator_j_principal.is_playing():
+	if animator_j_principal.current_animation != nome_animacao or not animator_j_principal.is_playing():
 		animator_j_principal.play(nome_animacao)
 
 func _girar_modelo_para_direcao(direcao: Vector3, delta: float) -> void:

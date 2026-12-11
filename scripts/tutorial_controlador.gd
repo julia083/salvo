@@ -248,6 +248,10 @@ func _garantir_seguranca_jogador(delta: float) -> void:
 	if comp and comp.esta_congelado:
 		tempo_congelado_jogador += delta
 		if tempo_congelado_jogador >= 1.2:
+			var anim := jogador.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if anim and anim.has_animation("Toque"):
+				anim.play("Toque")
+				anim.seek(0.0, true)
 			comp.descongelar()
 			tempo_congelado_jogador = 0.0
 	else:

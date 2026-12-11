@@ -11,6 +11,7 @@ extends CharacterBody3D
 @onready var animator_jogador1 = $andando/AnimationPlayer
 var direcao_patrulha: float = -1.0
 var z_guarda: float = 0.0
+var _acao_em_andamento: bool = false
 
 func _ready() -> void:
 	z_guarda = global_position.z
@@ -63,7 +64,7 @@ func _resgatar_aliado(aliado: Node3D) -> void:
 	if distancia <= distancia_resgate:
 		var componente := aliado.get_node_or_null("Congelamento") as Congelamento
 		if componente:
-			componente.descongelar()
+			_executar_acao_antes("Toque", Callable(self, "_finalizar_resgate").bind(componente))
 		return
 
 	direcao = direcao.normalized()
@@ -101,7 +102,7 @@ func _perseguir_oponente(oponente: Node3D) -> void:
 	if distancia <= distancia_interacao:
 		var componente := oponente.get_node_or_null("Congelamento") as Congelamento
 		if componente and not componente.esta_congelado:
-			componente.congelar()
+			_executar_acao_antes("Toque", Callable(self, "_finalizar_congelamento").bind(componente))
 
 	if distancia > 0.01:
 		direcao = direcao.normalized()
@@ -121,8 +122,36 @@ func _patrulhar_eixo_x() -> void:
 	velocity.z = direcao.z * velocidade
 
 func _atualizar_animacao() -> void:
+	if _acao_em_andamento or (animator_jogador1.current_animation in ["Pegar Bandeira", "Toque"] and animator_jogador1.is_playing()):
+		return
+	var nome_animacao := "Parado"
 	if Vector2(velocity.x, velocity.z).length() > 0.1:
-		if animator_jogador1.current_animation != "Andar" or not animator_jogador1.is_playing():
-			animator_jogador1.play("Andar")
-	elif animator_jogador1.is_playing():
-		animator_jogador1.stop()
+		nome_animacao = "Andar"
+	if animator_jogador1.current_animation != nome_animacao or not animator_jogador1.is_playing():
+		animator_jogador1.play(nome_animacao)
+
+func _executar_acao_antes(nome: String, callback: Callable) -> void:
+	if _acao_em_andamento:
+		return
+	_acao_em_andamento = true
+	if animator_jogador1 and animator_jogador1.has_animation(nome):
+		animator_jogador1.play(nome)
+		animator_jogador1.seek(0.0, true)
+		if animator_jogador1.is_playing():
+			await animator_jogador1.animation_finished
+	_acao_em_andamento = false
+	if callback.is_valid():
+		callback.call()
+
+func _finalizar_resgate(componente: Congelamento) -> void:
+	if is_instance_valid(componente):
+		componente.descongelar()
+
+func _finalizar_congelamento(componente: Congelamento) -> void:
+	if is_instance_valid(componente):
+		componente.congelar()
+
+func _tocar_animacao_acao(nome: String) -> void:
+	if animator_jogador1 and animator_jogador1.has_animation(nome):
+		animator_jogador1.play(nome)
+		animator_jogador1.seek(0.0, true)

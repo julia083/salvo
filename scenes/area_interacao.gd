@@ -13,6 +13,7 @@ var _offset_visual_bandeira: Vector3 = Vector3.ZERO
 var _tempo_restante_recarga: float = 0.0
 var _ultimo_z_personagem: float = 0.0
 var _tem_posicao_anterior: bool = false
+var _acao_em_andamento: bool = false
 
 func _ready() -> void:
 	_resolver_personagem()
@@ -122,6 +123,9 @@ func _tentar_capturar_ou_pegar_bandeira() -> bool:
 		var carregada_por = no_bandeira.get_meta("carregada_por") if no_bandeira.has_meta("carregada_por") else null
 		if is_instance_valid(carregada_por):
 			continue
+		var reservada_por = no_bandeira.get_meta("reservada_por") if no_bandeira.has_meta("reservada_por") else null
+		if is_instance_valid(reservada_por) and reservada_por != _personagem:
+			continue
 		var colisor := no_bandeira.find_child("CollisionShape3D", false, false) as Node3D
 		var pos := colisor.global_position if colisor else no_bandeira.global_position
 
@@ -155,10 +159,20 @@ func _capturar_bandeira_carregada() -> void:
 	_sincronizar_estado_bandeira_personagem()
 
 func _pegar_bandeira(bandeira: Node3D) -> void:
+	if _acao_em_andamento or not is_instance_valid(bandeira):
+		return
+	bandeira.set_meta("reservada_por", _personagem)
+	_executar_acao_antes("Pegar Bandeira", Callable(self, "_finalizar_pegar_bandeira").bind(bandeira))
+
+func _finalizar_pegar_bandeira(bandeira: Node3D) -> void:
+	if not is_instance_valid(bandeira):
+		return
 	var colisor := bandeira.find_child("CollisionShape3D", false, false) as Node3D
 	var posicao_bandeira: Vector3 = colisor.global_position if colisor else bandeira.global_position
 	_bandeira_carregada = bandeira
 	_bandeira_carregada.set_meta("carregada_por", _personagem)
+	if bandeira.has_meta("reservada_por"):
+		bandeira.remove_meta("reservada_por")
 	_offset_visual_bandeira = bandeira.global_position - posicao_bandeira
 
 	if _bandeira_carregada is RigidBody3D:
@@ -214,7 +228,8 @@ func _sincronizar_estado_bandeira_personagem() -> void:
 	var anim := _personagem.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if anim:
 		if is_instance_valid(_bandeira_carregada):
-			if anim.has_animation("Carregar Bandeira") and anim.current_animation != "Carregar Bandeira":
+			var pode_iniciar_carregar := anim.current_animation not in ["Carregar Bandeira", "Pegar Bandeira", "Toque"] or (anim.current_animation == "Pegar Bandeira" and not anim.is_playing())
+			if anim.has_animation("Carregar Bandeira") and pode_iniciar_carregar:
 				anim.play("Carregar Bandeira")
 		elif anim.current_animation == "Carregar Bandeira":
 			anim.stop()
@@ -255,8 +270,9 @@ func _tentar_descongelar_aliado() -> bool:
 	var cong_alvo := _obter_componente_congelamento(alvo) as Congelamento
 	if cong_alvo:
 		cong_alvo.imunidade_pos_descongelar = imunidade_pos_descongelar
-		cong_alvo.descongelar()
-	alvo.set_meta("congelado", false)
+		_executar_acao_antes("Toque", Callable(self, "_finalizar_descongelamento").bind(alvo, cong_alvo))
+	else:
+		_executar_acao_antes("Toque", Callable(self, "_finalizar_descongelamento").bind(alvo, null))
 	return true
 
 func _tentar_congelar_inimigo() -> bool:
@@ -300,11 +316,47 @@ func _tentar_congelar_inimigo() -> bool:
 
 	var cong_alvo := _obter_componente_congelamento(alvo) as Congelamento
 	if cong_alvo:
-		cong_alvo.congelar()
+		_executar_acao_antes("Toque", Callable(self, "_finalizar_congelamento").bind(alvo, cong_alvo))
 	else:
-		alvo.set_meta("congelado", true)
+		_executar_acao_antes("Toque", Callable(self, "_finalizar_congelamento").bind(alvo, null))
 	_tempo_restante_recarga = tempo_recarga_congelar
 	return true
+
+func _executar_acao_antes(nome: String, callback: Callable) -> void:
+	if _acao_em_andamento:
+		return
+	_acao_em_andamento = true
+	var anim: AnimationPlayer = null
+	if is_instance_valid(_personagem):
+		anim = _personagem.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if anim and anim.has_animation(nome):
+		anim.play(nome)
+		anim.seek(0.0, true)
+		if anim.is_playing():
+			await anim.animation_finished
+	_acao_em_andamento = false
+	if callback.is_valid():
+		callback.call()
+
+func _finalizar_descongelamento(alvo: Node3D, cong_alvo: Congelamento) -> void:
+	if is_instance_valid(cong_alvo):
+		cong_alvo.descongelar()
+	if is_instance_valid(alvo):
+		alvo.set_meta("congelado", false)
+
+func _finalizar_congelamento(alvo: Node3D, cong_alvo: Congelamento) -> void:
+	if is_instance_valid(cong_alvo):
+		cong_alvo.congelar()
+	elif is_instance_valid(alvo):
+		alvo.set_meta("congelado", true)
+
+func _tocar_animacao_acao(nome: String) -> void:
+	if not is_instance_valid(_personagem):
+		return
+	var anim := _personagem.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if anim and anim.has_animation(nome):
+		anim.play(nome)
+		anim.seek(0.0, true)
 
 func _no_esta_na_area(no: Node3D) -> bool:
 	for corpo in get_overlapping_bodies():

@@ -40,5 +40,10 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(alvo_mais_proximo):
 		var componente_alvo := alvo_mais_proximo.get_node_or_null("Congelamento") as Congelamento
 		if componente_alvo:
-			componente_alvo.congelar()
+			if _personagem.has_method("_executar_acao_antes"):
+				_personagem.call("_executar_acao_antes", "Toque", Callable(componente_alvo, "congelar"))
+			else:
+				if _personagem.has_method("_tocar_animacao_acao"):
+					_personagem.call("_tocar_animacao_acao", "Toque")
+				componente_alvo.congelar()
 			_tempo_recarga_restante = tempo_recarga

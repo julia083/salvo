@@ -47,7 +47,7 @@ func _resgatar_aliado(aliado: Node3D, delta: float) -> void:
 	if direcao.length() <= distancia_resgate:
 		var componente := aliado.get_node_or_null("Congelamento") as Congelamento
 		if componente:
-			componente.descongelar()
+			_executar_acao_antes("Toque", Callable(self, "_finalizar_resgate").bind(componente))
 	else:
 		direcao = direcao.normalized()
 		velocity.x = direcao.x * velocidade
@@ -56,6 +56,10 @@ func _resgatar_aliado(aliado: Node3D, delta: float) -> void:
 	move_and_slide()
 	if is_instance_valid(bandeira_carregada):
 		_atualizar_posicao_bandeira()
+
+func _finalizar_resgate(componente: Congelamento) -> void:
+	if is_instance_valid(componente):
+		componente.descongelar()
 
 func _atualizar_entrega_se_cruzou(z_anterior: float) -> void:
 	if not is_instance_valid(bandeira_carregada):
@@ -72,13 +76,4 @@ func _atualizar_entrega_se_cruzou(z_anterior: float) -> void:
 func _atualizar_animacao() -> void:
 	if not animator:
 		return
-	var nome_animacao := ""
-	if is_instance_valid(bandeira_carregada):
-		nome_animacao = "Carregar Bandeira"
-	elif Vector2(velocity.x, velocity.z).length() > 0.1:
-		nome_animacao = "Andar"
-	if nome_animacao == "":
-		if animator.is_playing():
-			animator.stop()
-	elif animator.current_animation != nome_animacao or not animator.is_playing():
-		animator.play(nome_animacao)
+	_atualizar_animacao_personagem(animator)

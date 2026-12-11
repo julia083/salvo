@@ -15,6 +15,7 @@ var bandeira_alvo: Node3D = null
 var bandeira_carregada: Node3D = null
 var offset_visual_bandeira: Vector3 = Vector3.ZERO
 var direcao_patrulha: float = 1.0
+var _acao_em_andamento: bool = false
 
 func _ready() -> void:
 	var bandeiras := get_tree().root.find_child("bandeira", true, false)
@@ -177,6 +178,9 @@ func _bandeira_disponivel(bandeira: Variant) -> bool:
 	var carregador = no_bandeira.get_meta("carregada_por") if no_bandeira.has_meta("carregada_por") else null
 	if is_instance_valid(carregador) and carregador != self:
 		return false
+	var reservada = no_bandeira.get_meta("reservada_por") if no_bandeira.has_meta("reservada_por") else null
+	if is_instance_valid(reservada) and reservada != self:
+		return false
 	var z_bandeira := _obter_posicao_bandeira(no_bandeira).z
 	return z_bandeira > 0.0 if buscar_bandeiras_z_positivo else z_bandeira <= 0.0
 
@@ -197,6 +201,16 @@ func _obter_posicao_bandeira(bandeira: Node3D) -> Vector3:
 	return colisor.global_position if colisor else bandeira.global_position
 
 func _pegar_bandeira(bandeira: Node3D) -> void:
+	if _acao_em_andamento or not _bandeira_disponivel(bandeira):
+		return
+	bandeira.set_meta("reservada_por", self)
+	_executar_acao_antes("Pegar Bandeira", Callable(self, "_finalizar_pegar_bandeira").bind(bandeira))
+
+func _finalizar_pegar_bandeira(bandeira: Node3D) -> void:
+	if not is_instance_valid(bandeira) or not _bandeira_disponivel(bandeira):
+		if is_instance_valid(bandeira) and bandeira.has_meta("reservada_por") and bandeira.get_meta("reservada_por") == self:
+			bandeira.remove_meta("reservada_por")
+		return
 	bandeira_alvo = null
 	bandeira_carregada = bandeira
 	bandeira.set_meta("carregada_por", self)
@@ -212,6 +226,47 @@ func _pegar_bandeira(bandeira: Node3D) -> void:
 		corpo.collision_mask = 0
 	estado = Estado.RETORNANDO
 	_atualizar_posicao_bandeira()
+
+func _obter_animator_personagem() -> AnimationPlayer:
+	return find_child("AnimationPlayer", true, false) as AnimationPlayer
+
+func _executar_acao_antes(nome: String, callback: Callable) -> void:
+	if _acao_em_andamento:
+		return
+	_acao_em_andamento = true
+	var animator := _obter_animator_personagem()
+	if animator and animator.has_animation(nome):
+		animator.play(nome)
+		animator.seek(0.0, true)
+		if animator.is_playing():
+			await animator.animation_finished
+	if not is_instance_valid(self):
+		return
+	_acao_em_andamento = false
+	if callback.is_valid():
+		callback.call()
+
+func _tocar_animacao_acao(nome: String) -> void:
+	var animator := _obter_animator_personagem()
+	if animator and animator.has_animation(nome):
+		animator.play(nome)
+		animator.seek(0.0, true)
+
+func _acao_animacao_em_execucao(animator: AnimationPlayer) -> bool:
+	if not animator or not animator.is_playing():
+		return false
+	return animator.current_animation in ["Pegar Bandeira", "Toque"]
+
+func _atualizar_animacao_personagem(animator: AnimationPlayer) -> void:
+	if not animator or _acao_em_andamento or _acao_animacao_em_execucao(animator):
+		return
+	var nome := "Parado"
+	if is_instance_valid(bandeira_carregada):
+		nome = "Carregar Bandeira"
+	elif Vector2(velocity.x, velocity.z).length() > 0.1:
+		nome = "Andar"
+	if animator.current_animation != nome or not animator.is_playing():
+		animator.play(nome)
 
 func _atualizar_posicao_bandeira() -> void:
 	if is_instance_valid(bandeira_carregada):

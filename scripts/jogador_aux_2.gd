@@ -36,16 +36,7 @@ func _physics_process(delta: float) -> void:
 func _atualizar_animacao() -> void:
 	if not is_instance_valid(animator_jogador):
 		return
-	var nome_animacao := ""
-	if is_instance_valid(bandeira_carregada):
-		nome_animacao = "Carregar Bandeira"
-	elif Vector2(velocity.x, velocity.z).length() > 0.1:
-		nome_animacao = "Andar"
-	if nome_animacao == "":
-		if animator_jogador.is_playing():
-			animator_jogador.stop()
-	elif animator_jogador.current_animation != nome_animacao or not animator_jogador.is_playing():
-		animator_jogador.play(nome_animacao)
+	_atualizar_animacao_personagem(animator_jogador)
 
 func _obter_principal() -> Node3D:
 	return get_tree().root.find_child("jogador_principal", true, false) as Node3D
@@ -71,7 +62,7 @@ func _resgatar_aliado(aliado: Node3D, delta: float) -> void:
 	if diferenca.length() <= distancia_resgate:
 		var componente := _componente_congelamento(aliado)
 		if componente:
-			componente.descongelar()
+			_executar_acao_antes("Toque", Callable(self, "_finalizar_resgate").bind(componente))
 	else:
 		var direcao := _direcao_com_evasao(aliado.global_position)
 		if not principal_ja_foi_congelado:

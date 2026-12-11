@@ -7,6 +7,7 @@ extends CharacterBody3D
 
 @onready var animator: AnimationPlayer = $andandoBot3/AnimationPlayer
 var direcao_patrulha: float = 1.0
+var _acao_em_andamento: bool = false
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -61,7 +62,7 @@ func _ir_ou_resgatar(alvo: Node3D, resgatar: bool) -> void:
 	if resgatar and distancia <= distancia_resgate:
 		var componente := alvo.get_node_or_null("Congelamento") as Congelamento
 		if componente:
-			componente.descongelar()
+			_executar_acao_antes("Toque", Callable(self, "_finalizar_resgate").bind(componente))
 		return
 	if distancia > 0.01:
 		direcao = direcao.normalized()
@@ -80,8 +81,32 @@ func _patrulhar() -> void:
 	velocity.z = 0.0
 
 func _atualizar_animacao() -> void:
+	if _acao_em_andamento or (animator.current_animation in ["Pegar Bandeira", "Toque"] and animator.is_playing()):
+		return
+	var nome_animacao := "Parado"
 	if Vector2(velocity.x, velocity.z).length() > 0.1:
-		if animator.current_animation != "Andar" or not animator.is_playing():
-			animator.play("Andar")
-	elif animator.is_playing():
-		animator.stop()
+		nome_animacao = "Andar"
+	if animator.current_animation != nome_animacao or not animator.is_playing():
+		animator.play(nome_animacao)
+
+func _executar_acao_antes(nome: String, callback: Callable) -> void:
+	if _acao_em_andamento:
+		return
+	_acao_em_andamento = true
+	if animator and animator.has_animation(nome):
+		animator.play(nome)
+		animator.seek(0.0, true)
+		if animator.is_playing():
+			await animator.animation_finished
+	_acao_em_andamento = false
+	if callback.is_valid():
+		callback.call()
+
+func _finalizar_resgate(componente: Congelamento) -> void:
+	if is_instance_valid(componente):
+		componente.descongelar()
+
+func _tocar_animacao_acao(nome: String) -> void:
+	if animator and animator.has_animation(nome):
+		animator.play(nome)
+		animator.seek(0.0, true)

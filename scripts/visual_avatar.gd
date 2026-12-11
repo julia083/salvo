@@ -38,7 +38,10 @@ func _instalar_animacoes() -> void:
 
 	var clipes := {
 		"Andar": "Andar",
-		"Carregar Bandeira_001": "Carregar Bandeira",
+		"Carregar Bandeira.001": "Carregar Bandeira",
+		"Parado": "Parado",
+		"Pegar Bandeira": "Pegar Bandeira",
+		"Toque": "Toque",
 	}
 	for nome_origem in clipes:
 		if not animator_banco.has_animation(nome_origem):
@@ -46,7 +49,10 @@ func _instalar_animacoes() -> void:
 			continue
 
 		var animacao := animator_banco.get_animation(nome_origem).duplicate(true) as Animation
-		animacao.loop_mode = Animation.LOOP_LINEAR
+		if nome_origem in ["Andar", "Carregar Bandeira.001", "Parado"]:
+			animacao.loop_mode = Animation.LOOP_LINEAR
+		else:
+			animacao.loop_mode = Animation.LOOP_NONE
 		for indice in range(animacao.get_track_count() - 1, -1, -1):
 			var caminho := animacao.track_get_path(indice)
 			if caminho.get_name_count() != 2 or caminho.get_name(0) != "Rig_Personagem" or caminho.get_name(1) != "Skeleton3D" or caminho.get_subname_count() != 1:
@@ -57,4 +63,6 @@ func _instalar_animacoes() -> void:
 
 		biblioteca.add_animation(clipes[nome_origem], animacao)
 
+	if animator.has_animation("Parado") and not animator.is_playing():
+		animator.play("Parado")
 	banco.free()
