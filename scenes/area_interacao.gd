@@ -4,13 +4,11 @@ extends Area3D
 @export var distancia_pegar_bandeira: float = 1.6
 @export var distancia_interagir: float = 1.8
 @export var altura_bandeira_carregada: float = 0.7
-@export var tempo_recarga_congelar: float = 5.0
 @export var imunidade_pos_descongelar: float = 1.0
 
 var _personagem: Node3D = null
 var _bandeira_carregada: Node3D = null
 var _offset_visual_bandeira: Vector3 = Vector3.ZERO
-var _tempo_restante_recarga: float = 0.0
 var _ultimo_z_personagem: float = 0.0
 var _tem_posicao_anterior: bool = false
 var _acao_em_andamento: bool = false
@@ -21,8 +19,6 @@ func _ready() -> void:
 	_preparar_bandeiras()
 
 func _process(delta: float) -> void:
-	if _tempo_restante_recarga > 0.0:
-		_tempo_restante_recarga = maxf(0.0, _tempo_restante_recarga - delta)
 	_verificar_captura_ao_cruzar_linha()
 
 	if is_instance_valid(_bandeira_carregada):
@@ -276,7 +272,7 @@ func _tentar_descongelar_aliado() -> bool:
 	return true
 
 func _tentar_congelar_inimigo() -> bool:
-	if _tempo_restante_recarga > 0.0:
+	if _acao_em_andamento or not ControleCongelamento.pode_congelar(_personagem):
 		return false
 	var meu_time := _obter_time_no(_personagem)
 	if meu_time == "":
@@ -318,10 +314,11 @@ func _tentar_congelar_inimigo() -> bool:
 
 	var cong_alvo := _obter_componente_congelamento(alvo) as Congelamento
 	if cong_alvo:
+		if not ControleCongelamento.iniciar_tentativa(_personagem):
+			return false
 		_executar_acao_antes("Toque", Callable(self, "_finalizar_congelamento").bind(alvo, cong_alvo))
 	else:
-		_executar_acao_antes("Toque", Callable(self, "_finalizar_congelamento").bind(alvo, null))
-	_tempo_restante_recarga = tempo_recarga_congelar
+		return false
 	return true
 
 func _executar_acao_antes(nome: String, callback: Callable) -> void:
@@ -347,15 +344,13 @@ func _finalizar_descongelamento(alvo: Node3D, cong_alvo: Congelamento) -> void:
 		alvo.set_meta("congelado", false)
 
 func _finalizar_congelamento(alvo: Node3D, cong_alvo: Congelamento) -> void:
-	if not is_instance_valid(_personagem) or not is_instance_valid(alvo):
+	if not is_instance_valid(_personagem):
 		return
 	var meu_time := _obter_time_no(_personagem)
 	if meu_time == "" or not _no_esta_no_proprio_territorio(alvo, meu_time):
+		ControleCongelamento.cancelar_tentativa(_personagem)
 		return
-	if is_instance_valid(cong_alvo):
-		cong_alvo.congelar()
-	else:
-		alvo.set_meta("congelado", true)
+	ControleCongelamento.finalizar_tentativa(_personagem, alvo, cong_alvo)
 
 func _no_esta_no_proprio_territorio(no: Node3D, meu_time: String) -> bool:
 	if not is_instance_valid(no):

@@ -315,9 +315,7 @@ func _obter_posicao_chao_bandeira() -> Vector3:
 func _resetar_recarga_interacao() -> void:
 	if not is_instance_valid(jogador):
 		return
-	var area := jogador.get_node_or_null("AreaInteracao")
-	if area and area.get("_tempo_restante_recarga") != null:
-		area.set("_tempo_restante_recarga", 0.0)
+	ControleCongelamento.resetar_recarga(jogador)
 
 func _posicionar_marcador(posicao: Vector3) -> void:
 	marcador_alvo.position = posicao

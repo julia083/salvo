@@ -16,6 +16,7 @@ var bandeira_carregada: Node3D = null
 var offset_visual_bandeira: Vector3 = Vector3.ZERO
 var direcao_patrulha: float = 1.0
 var _acao_em_andamento: bool = false
+var _alvo_caca_sem_bandeira: Node3D = null
 
 func _ready() -> void:
 	var bandeiras := get_tree().root.find_child("bandeira", true, false)
@@ -43,6 +44,7 @@ func _physics_process(delta: float) -> void:
 		_processar_busca()
 	else:
 		_processar_retorno()
+	DesvioPersonagens.aplicar(self)
 	move_and_slide()
 
 	if estado == Estado.BUSCANDO:
@@ -116,22 +118,11 @@ func _patrulhar_sem_bandeira() -> void:
 
 	# Depois que as bandeiras disponíveis acabam, continua participando da partida
 	# perseguindo um adversário ativo em vez de patrulhar indefinidamente no eixo X.
-	var alvo_mais_proximo: Node3D = null
-	var menor_distancia := INF
-	for personagem in get_tree().get_nodes_in_group("time_a"):
-		if not (personagem is Node3D) or personagem == self:
-			continue
-		var oponente := personagem as Node3D
-		var congelamento := oponente.get_node_or_null("Congelamento") as Congelamento
-		if not congelamento or congelamento.esta_congelado:
-			continue
-		var distancia := global_position.distance_squared_to(oponente.global_position)
-		if distancia < menor_distancia:
-			menor_distancia = distancia
-			alvo_mais_proximo = oponente
+	if not _alvo_perseguivel(_alvo_caca_sem_bandeira):
+		_alvo_caca_sem_bandeira = _encontrar_oponente_ativo()
 
-	if is_instance_valid(alvo_mais_proximo):
-		_mover_para(alvo_mais_proximo.global_position)
+	if is_instance_valid(_alvo_caca_sem_bandeira):
+		_mover_para(_alvo_caca_sem_bandeira.global_position)
 	else:
 		if global_position.x >= 10.5:
 			direcao_patrulha = -1.0
@@ -139,6 +130,27 @@ func _patrulhar_sem_bandeira() -> void:
 			direcao_patrulha = 1.0
 		velocity.x = direcao_patrulha * velocidade
 		velocity.z = 0.0
+
+func _encontrar_oponente_ativo() -> Node3D:
+	var mais_proximo: Node3D = null
+	var menor_distancia := INF
+	for personagem in get_tree().get_nodes_in_group("time_a"):
+		if not (personagem is Node3D) or personagem == self:
+			continue
+		var oponente := personagem as Node3D
+		if not _alvo_perseguivel(oponente):
+			continue
+		var distancia := global_position.distance_squared_to(oponente.global_position)
+		if distancia < menor_distancia:
+			menor_distancia = distancia
+			mais_proximo = oponente
+	return mais_proximo
+
+func _alvo_perseguivel(oponente: Node3D) -> bool:
+	if not is_instance_valid(oponente):
+		return false
+	var congelamento := oponente.get_node_or_null("Congelamento") as Congelamento
+	return congelamento != null and not congelamento.esta_congelado
 
 func _registrar_entrega(bandeira: Node3D) -> void:
 	var gerenciador := bandeira.get_parent()

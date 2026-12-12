@@ -71,6 +71,7 @@ func _resgatar_aliado(aliado: Node3D, delta: float) -> void:
 		velocity.z = direcao.z * velocidade
 		if direcao.length_squared() > 0.001:
 			look_at(global_position + direcao, Vector3.UP)
+	DesvioPersonagens.aplicar(self)
 	move_and_slide()
 	if is_instance_valid(bandeira_carregada):
 		_atualizar_posicao_bandeira()
@@ -89,6 +90,7 @@ func _defender_sem_avancar(delta: float) -> void:
 			look_at(global_position + direcao, Vector3.UP)
 	else:
 		_parar_movimento()
+	DesvioPersonagens.aplicar(self)
 	move_and_slide()
 
 func _mover_para(destino: Vector3) -> void:

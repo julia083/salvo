@@ -38,6 +38,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			_patrulhar_eixo_x()
 
+	DesvioPersonagens.aplicar(self)
 	move_and_slide()
 	_atualizar_animacao()
 
@@ -101,7 +102,9 @@ func _perseguir_oponente(oponente: Node3D) -> void:
 	var distancia := direcao.length()
 	if oponente.global_position.z >= 0.0 and distancia <= distancia_interacao:
 		var componente := oponente.get_node_or_null("Congelamento") as Congelamento
-		if componente and not componente.esta_congelado:
+		if componente and not componente.esta_congelado and not _acao_em_andamento and ControleCongelamento.pode_congelar(self):
+			if not ControleCongelamento.iniciar_tentativa(self):
+				return
 			_executar_acao_antes("Toque", Callable(self, "_finalizar_congelamento").bind(oponente, componente))
 
 	if distancia > 0.01:
@@ -149,9 +152,12 @@ func _finalizar_resgate(componente: Congelamento) -> void:
 
 func _finalizar_congelamento(oponente: Node3D, componente: Congelamento) -> void:
 	if not is_instance_valid(oponente) or not is_instance_valid(componente):
+		ControleCongelamento.cancelar_tentativa(self)
 		return
 	if oponente.global_position.z >= 0.0:
-		componente.congelar()
+		ControleCongelamento.finalizar_tentativa(self, oponente, componente)
+	else:
+		ControleCongelamento.cancelar_tentativa(self)
 
 func _tocar_animacao_acao(nome: String) -> void:
 	if animator_jogador1 and animator_jogador1.has_animation(nome):

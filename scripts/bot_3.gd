@@ -31,6 +31,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			_patrulhar()
 
+	DesvioPersonagens.aplicar(self)
 	move_and_slide()
 	_atualizar_animacao()
 

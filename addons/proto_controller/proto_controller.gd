@@ -110,6 +110,7 @@ func _physics_process(delta):
 		velocity.y -= gravidade * delta
 
 	# Executa o movimento
+	DesvioPersonagens.aplicar(self)
 	move_and_slide()
 	_atualizar_animacao()
 

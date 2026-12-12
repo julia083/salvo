@@ -53,6 +53,7 @@ func _resgatar_aliado(aliado: Node3D, delta: float) -> void:
 		velocity.x = direcao.x * velocidade
 		velocity.z = direcao.z * velocidade
 		look_at(global_position + direcao, Vector3.UP)
+	DesvioPersonagens.aplicar(self)
 	move_and_slide()
 	if is_instance_valid(bandeira_carregada):
 		_atualizar_posicao_bandeira()

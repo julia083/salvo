@@ -183,6 +183,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2525997, 0, 0)
 [node name="jogador_aux_1" type="CharacterBody3D" parent="jogadores" unique_id=2012810355]
 transform = Transform3D(0.99981266, 0, 0.01935701, 0, 1, 0, -0.01935701, 0, 0.99981266, 8.841366, 0.86737394, 21.5)
 collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_fv21b")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="jogadores/jogador_aux_1" unique_id=1894419000]
@@ -201,6 +202,7 @@ script = ExtResource("4_5q0nq")
 [node name="jogador_aux_2" type="CharacterBody3D" parent="jogadores" unique_id=758653922]
 transform = Transform3D(0.9887046, 0, -0.14987734, 0, 1, 0, 0.14987734, 0, 0.9887046, -6.8239, 1.0466919, 17.113796)
 collision_layer = 2
+collision_mask = 3
 script = ExtResource("5_dgi5k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="jogadores/jogador_aux_2" unique_id=957563118]
@@ -250,6 +252,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3795395, 0, 0)
 [node name="bot2" type="CharacterBody3D" parent="bots" unique_id=1586176699]
 transform = Transform3D(-0.99824595, 0, 0.059203643, 0, 1, 0, -0.059203643, 0, -0.99824595, 7.3655224, 1.4113579, -17.765854)
 collision_layer = 2
+collision_mask = 3
 script = ExtResource("8_fuf3a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="bots/bot2" unique_id=1798401541]
@@ -273,6 +276,7 @@ script = ExtResource("36_congelador")
 [node name="bot3" type="CharacterBody3D" parent="bots" unique_id=1077571945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3346076, 1.7948885, -17.507137)
 collision_layer = 2
+collision_mask = 3
 script = ExtResource("9_pibwh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="bots/bot3" unique_id=86099958]
