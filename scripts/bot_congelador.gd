@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var meu_time := _obter_time_no(_personagem)
-	if meu_time == "" or not _no_esta_no_proprio_territorio(_personagem, meu_time):
+	if meu_time == "":
 		return
 	var grupo_alvo := "time_b" if meu_time == "time_a" else "time_a"
 
@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 func _finalizar_congelamento(alvo: Node3D, componente: Congelamento, meu_time: String) -> void:
 	if not is_instance_valid(_personagem) or not is_instance_valid(alvo) or not is_instance_valid(componente):
 		return
-	if not _no_esta_no_proprio_territorio(_personagem, meu_time) or not _no_esta_no_proprio_territorio(alvo, meu_time):
+	if not _no_esta_no_proprio_territorio(alvo, meu_time):
 		return
 	componente.congelar()
 

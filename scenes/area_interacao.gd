@@ -281,8 +281,6 @@ func _tentar_congelar_inimigo() -> bool:
 	var meu_time := _obter_time_no(_personagem)
 	if meu_time == "":
 		return false
-	if not _no_esta_no_proprio_territorio(_personagem, meu_time):
-		return false
 
 	var alvo: Node3D = null
 	var menor_dist := distancia_interagir
@@ -352,7 +350,7 @@ func _finalizar_congelamento(alvo: Node3D, cong_alvo: Congelamento) -> void:
 	if not is_instance_valid(_personagem) or not is_instance_valid(alvo):
 		return
 	var meu_time := _obter_time_no(_personagem)
-	if meu_time == "" or not _no_esta_no_proprio_territorio(_personagem, meu_time) or not _no_esta_no_proprio_territorio(alvo, meu_time):
+	if meu_time == "" or not _no_esta_no_proprio_territorio(alvo, meu_time):
 		return
 	if is_instance_valid(cong_alvo):
 		cong_alvo.congelar()
