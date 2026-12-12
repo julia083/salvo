@@ -53,7 +53,8 @@ Para adicionar profundidade tática à brincadeira clássica, o MVP conta com 3 
 * **Vitor Miguel de Souza Santos** 
 * **Joel Ferreira Meneses** 
 * **Maria Clara Soares Bezerra**
-* **João Victor Queiroz de Barros** 
+* **João Victor Queiroz de Barros**
+* **Marianne Lima Remigio**
 ---
 
 *Desenvolvido como projeto de estudo e prototipagem na Godot Engine.*
