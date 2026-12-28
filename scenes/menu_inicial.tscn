@@ -118,6 +118,46 @@ layout_mode = 2
 size_flags_horizontal = 6
 theme_override_constants/separation = 25
 
+[node name="LabelHabilidade" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_u4fxu")
+theme_override_font_sizes/font_size = 18
+text = "ESCOLHA SEU PODER"
+horizontal_alignment = 1
+
+[node name="OpcoesHabilidade" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="btn_habilidade_escudo" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade"]
+custom_minimum_size = Vector2(310, 112)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_u4fxu")
+theme_override_font_sizes/font_size = 16
+text = "Escudo\nBobby: bloqueia 1 toque"
+toggle_mode = true
+
+[node name="btn_habilidade_dash" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade"]
+custom_minimum_size = Vector2(310, 112)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_u4fxu")
+theme_override_font_sizes/font_size = 16
+text = "Dash\nSilver: avanço rápido"
+toggle_mode = true
+
+[node name="btn_habilidade_granada" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade"]
+custom_minimum_size = Vector2(310, 112)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_u4fxu")
+theme_override_font_sizes/font_size = 16
+text = "Granada\nLuppy: descongela em área"
+toggle_mode = true
+
 [node name="btn_jogar" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=674712598]
 layout_mode = 2
 theme = SubResource("Theme_eap13")
