@@ -19,8 +19,7 @@ func _ready() -> void:
 		_exibir_placar()
 		_fechar_menu()
 		return
-
-	# O menu continua funcionando mesmo com o jogo pausado
+		
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -74,9 +73,9 @@ func _on_btn_jogar_pressed() -> void:
 
 func _configurar_selecao_habilidade() -> void:
 	var opcoes := {
-		"escudo": "Escudo\nBobby: bloqueia 1 toque",
-		"dash": "Dash\nSilver: avanço rápido",
-		"granada": "Granada\nLuppy: descongela em área",
+		"escudo": "Escudo\nPANTIM: bloqueia 1 toque",
+		"dash": "Dash\nAVEXADA: avanço rápido",
+		"granada": "Granada\nGAIATO: descongela em área",
 	}
 	for id in opcoes:
 		var botao := find_child("btn_habilidade_" + id, true, false) as Button

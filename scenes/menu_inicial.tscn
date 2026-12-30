@@ -74,9 +74,10 @@ script = ExtResource("1_eap13")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=691895082]
 layout_mode = 0
-offset_left = 3.0
-offset_right = 2044.0
-offset_bottom = 1152.0
+offset_left = 26.0
+offset_top = 14.0
+offset_right = 2328.7961
+offset_bottom = 1166.0
 texture = ExtResource("2_eg8ak")
 expand_mode = 3
 
@@ -100,10 +101,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -3.0
-offset_right = -4.0
-offset_bottom = -3.0
+offset_left = 25.0
+offset_top = 30.0
+offset_right = 25.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_top = 20
@@ -118,7 +119,7 @@ layout_mode = 2
 size_flags_horizontal = 6
 theme_override_constants/separation = 25
 
-[node name="LabelHabilidade" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="LabelHabilidade" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=868611297]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_u4fxu")
@@ -126,37 +127,40 @@ theme_override_font_sizes/font_size = 18
 text = "ESCOLHA SEU PODER"
 horizontal_alignment = 1
 
-[node name="OpcoesHabilidade" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="OpcoesHabilidade" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=859539410]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 16
+alignment = 1
 
-[node name="btn_habilidade_escudo" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade"]
+[node name="btn_habilidade_escudo" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade" unique_id=815021999]
 custom_minimum_size = Vector2(310, 112)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_u4fxu")
 theme_override_font_sizes/font_size = 16
-text = "Escudo\nBobby: bloqueia 1 toque"
 toggle_mode = true
+text = "Escudo
+PANTIM: bloqueia 1 toque"
 
-[node name="btn_habilidade_dash" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade"]
+[node name="btn_habilidade_dash" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade" unique_id=578401484]
 custom_minimum_size = Vector2(310, 112)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_u4fxu")
 theme_override_font_sizes/font_size = 16
-text = "Dash\nSilver: avanço rápido"
 toggle_mode = true
+text = "Dash
+AVEXADA: avanço rápido"
 
-[node name="btn_habilidade_granada" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade"]
+[node name="btn_habilidade_granada" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/OpcoesHabilidade" unique_id=1353958391]
 custom_minimum_size = Vector2(310, 112)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_u4fxu")
 theme_override_font_sizes/font_size = 16
-text = "Granada\nLuppy: descongela em área"
 toggle_mode = true
+text = "Granada
+GAIATO: descongela em área"
 
 [node name="btn_jogar" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=674712598]
 layout_mode = 2
