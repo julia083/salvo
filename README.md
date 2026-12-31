@@ -20,9 +20,9 @@ Para adicionar profundidade tática à brincadeira clássica, o MVP conta com 3 
 
 | Personagem | Papel | Habilidade Especial | Detalhes Técnicos |
 | :--- | :--- | :--- | :--- |
-| **Bobby** | Escudeiro | **Escudo Protetor** | Fica imune a **1 toque** inimigo durante **4 segundos**, ideal para romper linhas de defesa ou garantir a fuga com a bandeira. |
-| **Silver** | Velocista | **Dash Tático** | Avança rapidamente **5 metros** para frente, ótimo para atravessar a linha inimiga de surpresa ou desviar de defensores. |
-| **Luppy** | Suporte | **Granada Descongelante** | Lança uma granada com **4 metros** de área de efeito que liberta aliados congelados. *Atenção:* se mal posicionada, também pode descongelar inimigos! |
+| **Pantim** | Escudeiro | **Escudo Protetor** | Fica imune a **1 toque** inimigo durante, ideal para romper linhas de defesa ou garantir a fuga com a bandeira. |
+| **Avexada** | Velocista | **Dash Tático** | Avança rapidamente **4 metros** para frente, ótimo para atravessar a linha inimiga de surpresa ou desviar de defensores. |
+| **Gaiato** | Suporte | **Granada Descongelante** | Lança uma granada com **4 metros** de área de efeito que liberta aliados congelados. *Atenção:* se mal posicionada, também pode descongelar inimigos! |
 
 ---
 
@@ -38,7 +38,7 @@ Para adicionar profundidade tática à brincadeira clássica, o MVP conta com 3 
 
 1. Faça um clone deste repositório:
    ```bash
-   git clone https://github.com/vitormigueld/salvogg.git
+   git clone https://github.com/julia083/salvo.git
    ```
 2. Abra a **Godot Engine**.
 3. No Gerenciador de Projetos, clique em **Importar** e navegue até a pasta onde você clonou o repositório.
@@ -50,7 +50,6 @@ Para adicionar profundidade tática à brincadeira clássica, o MVP conta com 3 
 ## 👥 Equipe de Desenvolvimento
 
 * **Julia Sousa de Lima** 
-* **Vitor Miguel de Souza Santos** 
 * **Joel Ferreira Meneses** 
 * **Maria Clara Soares Bezerra**
 * **João Victor Queiroz de Barros**
