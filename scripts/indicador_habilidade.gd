@@ -15,7 +15,7 @@ func _ready() -> void:
 	visible = not get_tree().paused
 	var jogador := get_tree().root.find_child("jogador_principal", true, false)
 	if is_instance_valid(jogador):
-		habilidade_personagem = jogador.get_node_or_null("HabilidadePersonagem")
+		habilidade_personagem = jogador.get_node_or_null("Habilidades")
 		if habilidade_personagem and habilidade_personagem.has_signal("recarga_alterada"):
 			habilidade_personagem.recarga_alterada.connect(_atualizar_estado)
 	SelecaoHabilidade.habilidade_alterada.connect(_atualizar_habilidade)
@@ -29,6 +29,8 @@ func _process(_delta: float) -> void:
 	var deve_aparecer := not get_tree().paused
 	if visible != deve_aparecer:
 		visible = deve_aparecer
+	if visible and is_instance_valid(habilidade_personagem) and bool(habilidade_personagem.get("em_recarga")):
+		estado.text = "CARREGANDO %.1fs" % float(habilidade_personagem.get("tempo_restante"))
 
 func _atualizar_habilidade(id: String) -> void:
 	match id:

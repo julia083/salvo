@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/visual_animaçaoperson.tscn" id="7_kmb1v"]
 [ext_resource type="Script" uid="uid://c3i5g4db36ttd" path="res://scripts/bot_2.gd" id="8_fuf3a"]
 [ext_resource type="Script" uid="uid://bs71td0agkm8y" path="res://scenes/area_interacao.gd" id="8_yq6so"]
-[ext_resource type="Script" uid="uid://brsalfwd6pw36" path="res://scenes/habilidade_personagem.gd" id="9_2f3dj"]
+[ext_resource type="Script" path="res://scripts/habilidades/habilidades.gd" id="9_2f3dj"]
 [ext_resource type="Script" uid="uid://wbk2px0jdhyr" path="res://scripts/bot_3.gd" id="9_pibwh"]
 [ext_resource type="PackedScene" uid="uid://b18wr3btumfeh" path="res://scenes/animaçaoperson.tscn" id="10_c6pm6"]
 [ext_resource type="Script" uid="uid://bt2mitojrhaol" path="res://scripts/animaçaoperson.gd" id="11_5he1u"]
@@ -31,6 +31,9 @@
 [ext_resource type="Script" uid="uid://bd4205aymf5ix" path="res://scripts/indicador_habilidade.gd" id="37_indicador_habilidade"]
 [ext_resource type="Shader" uid="uid://bbx2xhanpq5l3" path="res://addons/terrain_3d/extras/shaders/lightweight.gdshader" id="37_terrain_light"]
 [ext_resource type="FontFile" uid="uid://d3qqr1m7g1d8b" path="res://fonts/Graduate,Press_Start_2P/Press_Start_2P/PressStart2P-Regular.ttf" id="38_fonte_indicador"]
+
+[ext_resource type="Script" path="res://scripts/habilidades/distribuidor.gd" id="39_distribuidor"]
+[ext_resource type="Script" path="res://scripts/habilidades/mira.gd" id="40_mira"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfeq3"]
 albedo_color = Color(1, 0.2901961, 0.19607843, 1)
@@ -72,6 +75,7 @@ albedo_color = Color(1, 1, 1, 0)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ti6o5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rob1n"]
+
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_IndicadorHabilidade"]
 
@@ -307,7 +311,7 @@ script = ExtResource("8_yq6so")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94939923, 0)
 shape = SubResource("CapsuleShape3D_wfeq3")
 
-[node name="HabilidadePersonagem" type="Node" parent="jogadores/jogador_principal" unique_id=1848462184]
+[node name="Habilidades" type="Node" parent="jogadores/jogador_principal" unique_id=1848462184]
 script = ExtResource("9_2f3dj")
 
 [node name="bots" type="Node3D" parent="." unique_id=1201191231]
@@ -620,5 +624,45 @@ occluder = ExtResource("24_og1vs")
 stream = ExtResource("34_dgi5k")
 volume_db = -4.086
 autoplay = true
+
+
+[node name="Habilidades" type="Node" parent="jogadores/jogador_aux_1"]
+script = ExtResource("9_2f3dj")
+
+[node name="Habilidades" type="Node" parent="jogadores/jogador_aux_2"]
+script = ExtResource("9_2f3dj")
+
+[node name="Habilidades" type="Node" parent="bots/bot1"]
+script = ExtResource("9_2f3dj")
+
+[node name="Habilidades" type="Node" parent="bots/bot2"]
+script = ExtResource("9_2f3dj")
+
+[node name="Habilidades" type="Node" parent="bots/bot3"]
+script = ExtResource("9_2f3dj")
+
+[node name="DistribuidorHabilidades" type="Node" parent="."]
+script = ExtResource("39_distribuidor")
+
+[node name="MiraGranada" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -20.0
+offset_right = 16.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("40_mira")
 
 [editable path="jogadores/jogador_principal"]

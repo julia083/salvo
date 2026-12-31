@@ -35,9 +35,8 @@ func finalizar_tentativa(personagem: Node, alvo: Node3D, componente: Congelament
 		return false
 	var congelou := false
 	if is_instance_valid(personagem) and is_instance_valid(alvo) and is_instance_valid(componente) and not componente.esta_congelado:
-		componente.congelar()
-		congelou = true
-	if congelou:
+		congelou = componente.congelar()
+		# Uma tentativa bloqueada pelo escudo também consome o toque do defensor.
 		_recargas_por_personagem[personagem.get_instance_id()] = tempo_recarga
 	cancelar_tentativa(personagem)
 	return congelou

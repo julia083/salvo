@@ -35,9 +35,12 @@ func _process(delta: float) -> void:
 		tempo_imunidade = maxf(0.0, tempo_imunidade - delta)
 	_sincronizar_metadados()
 
-func congelar() -> void:
-	if esta_congelado or not is_instance_valid(_pai):
-		return
+func congelar() -> bool:
+	if esta_congelado or not is_instance_valid(_pai) or tempo_imunidade > 0.0:
+		return false
+	var habilidades := _pai.get_node_or_null("Habilidades")
+	if habilidades and habilidades.has_method("bloquear_congelamento") and bool(habilidades.call("bloquear_congelamento")):
+		return false
 	esta_congelado = true
 	tempo_imunidade = 0.0
 	_pai.set_meta("congelado", true)
@@ -50,6 +53,7 @@ func congelar() -> void:
 	_pausar_animacoes(true)
 	_aplicar_visual_congelado(true)
 	congelado.emit(_pai)
+	return true
 
 func descongelar() -> void:
 	if not esta_congelado or not is_instance_valid(_pai):
